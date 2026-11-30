@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// brand-kit 1.0.5: every logo file a brand needs, generated from one master mark and one token file.
+// brand-kit 1.0.6: every logo file a brand needs, generated from one master mark and one token file.
 //
 //   node scripts/brand-kit.mjs            write the kit and the site's icon files
 //   node scripts/brand-kit.mjs --check    fail if any file on disk differs from what the sources make
@@ -28,7 +28,7 @@ import { createHash } from "node:crypto";
 import { deflateSync, crc32 } from "node:zlib";
 import { Resvg } from "@resvg/resvg-js";
 
-const VERSION = "1.0.5";
+const VERSION = "1.0.6";
 const ROOT = process.cwd();
 const SCRIPT = relative(ROOT, fileURLToPath(import.meta.url)); // named in the generated README
 const CHECK = process.argv.includes("--check");

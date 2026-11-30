@@ -1,10 +1,10 @@
 {
  "name": "Monte",
  "url": "https://monte.markets/brand/",
- "version": "2026-11-30.7c65830",
+ "version": "2026-11-30.0c70654",
  "date": "2026-11-30",
- "commit": "7c65830",
- "source": "4a17a8cee358370f2ac0334293898414517b20e76e849540edf1dd81b06b2e0f",
+ "commit": "0c70654",
+ "source": "53ccbc8de3cded1b428ff09d25b75ae7215cb9785537998ce984eb7310114a91",
  "fonts": [
   {
    "family": "Azeret Mono",
@@ -132,7 +132,7 @@
    "path": "kit.zip",
    "url": "/brand/kit.zip",
    "bytes": 1313888,
-   "sha256": "18bc896ffb1c8fa1458a3ca21a2922e51003200191426f39ddff39f28b9358c4"
+   "sha256": "c3afa597c95ba50b1c2b041f51cae46158af8b5de1011415058ba81b14b07e9f"
   },
   {
    "path": "logo/monte-logo-black-1024.png",
@@ -458,7 +458,7 @@
    "path": "README.txt",
    "url": "/brand/README.txt",
    "bytes": 3270,
-   "sha256": "3a80301b55f254df544598854c25d0e496a1ba517b7cbccf1321c33cb57f2f2c"
+   "sha256": "f5db902d56d2e30401186a7c23bc05d881a6d641405f573b9e3d861432a36abd"
   },
   {
    "path": "social/avatar-400.png",
