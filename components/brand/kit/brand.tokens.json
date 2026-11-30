@@ -1,0 +1,39 @@
+{
+  "color": {
+    "$type": "color",
+    "clay": { "$value": { "colorSpace": "srgb", "components": [0.8039, 0.3451, 0.0667], "hex": "#cd5811" } },
+    "paper": { "$value": { "colorSpace": "srgb", "components": [0.9804, 0.9647, 0.9451], "hex": "#faf6f1" } },
+    "night-clay": { "$value": { "colorSpace": "srgb", "components": [0.9373, 0.5176, 0.2824], "hex": "#ef8448" } },
+    "night-paper": { "$value": { "colorSpace": "srgb", "components": [0.0745, 0.0549, 0.0471], "hex": "#130e0c" } }
+  },
+  "$extensions": {
+    "com.skirberg.brand-kit": {
+      "name": "Monte",
+      "slug": "monte",
+      "mark": "components/brand/kit/mark.svg",
+      "icon": { "markSize": 0.83375, "offset": [0, -15.217391304347826] },
+      "favicon": { "radius": 0.21875, "markSize": 0.888125, "offset": [0, -14.285714285714286] },
+      "colorways": {
+        "default": { "ground": "{color.clay}", "roles": { "curve": "{color.paper}" } },
+        "light": { "ground": "{color.paper}", "roles": { "curve": "{color.clay}" } },
+        "reversed": { "ground": "{color.night-paper}", "roles": { "curve": "{color.night-clay}" } }
+      },
+      "markColorway": "light",
+      "targets": {
+        "app/icon.svg": "web/icon.svg",
+        "public/brand/monte-icon.svg": "web/icon.svg",
+        "public/favicon.ico": "web/favicon.ico",
+        "public/apple-touch-icon.png": "web/apple-touch-icon.png",
+        "public/icon-192.png": "web/icon-192.png",
+        "public/icon-512.png": "web/icon-512.png",
+        "public/icon-maskable-512.png": "web/icon-mask.png"
+      },
+      "notes": [
+        "The app icon is the curve in paper on a clay square (default). The tab icon (web/icon.svg, favicon.ico) is the same tile with rounded corners and the curve larger, 88.8% of the tile, so it still reads at 16 px.",
+        "The curve sits 14/512 of the tile below the middle: a shape heavy at the bottom looks high when centred by its box.",
+        "light is the colour logo's colourway (clay on paper) and reversed the reversed logo's (night clay on night paper). Neither is an app icon.",
+        "The lockup with the word, and the brand kit download, are in public/brand/ (scripts/make-brand.tsx)."
+      ]
+    }
+  }
+}

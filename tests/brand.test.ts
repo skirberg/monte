@@ -7,6 +7,7 @@ import { GAMES } from "@/lib/site-data";
 import { TOOLS } from "@/lib/decide/tools";
 import { SECTION_CARDS } from "@/lib/seo";
 import { lockupSvg, markSvg } from "@/components/brand/logo";
+import { ICON_CURVE } from "@/components/brand/logo-art";
 import { practiceRound, shuffleRound, type ShuffleRound } from "@/lib/play/shuffle";
 import manifest from "@/app/manifest";
 import { kitSource } from "@/scripts/lib/kit-source";
@@ -157,6 +158,19 @@ describe("brand kit", () => {
   it("every share card a page can name is a file the generator drew", () => {
     const cards = ["/og.png", ...SECTION_CARDS.map((s) => `/og/${s.slug}.png`), ...GAMES.map((g) => `/og/${g.slug}.png`), ...TOOLS.map((t) => `/og/decide-${t.id}.png`)];
     for (const u of cards) expect(servedUrls.has(u), u).toBe(true);
+  });
+
+  it("the icon kit's sources are the logo's curve and the token colours", () => {
+    // scripts/brand-kit.mjs draws the site's icons from these two files (components/brand/kit/).
+    const mark = readFileSync("components/brand/kit/mark.svg", "utf8");
+    expect(mark).toContain(`<path d="${ICON_CURVE}" fill="role:curve"/>`);
+    expect(mark).toMatch(/viewBox="0 0 512 512"/);
+    const color = JSON.parse(readFileSync("components/brand/kit/brand.tokens.json", "utf8")).color;
+    const [l, d] = [tokens("light"), tokens("dark")];
+    expect(color.clay.$value.hex).toBe(hex(l.clay));
+    expect(color.paper.$value.hex).toBe(hex(l.paper));
+    expect(color["night-clay"].$value.hex).toBe(hex(d.clay));
+    expect(color["night-paper"].$value.hex).toBe(hex(d.paper));
   });
 
   it("the vector logo and mark are the one drawing in the theme's colours", () => {

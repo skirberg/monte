@@ -61,7 +61,7 @@ cd mcp && npm test       # the MCP server: builds it and calls every tool
 | `public/og/`, `public/og.png` | `scripts/make-og.tsx` (`npm run brand` runs it) |
 | `public/brand/`, including the kit (`kit.zip`, `kit.json`) | `scripts/make-brand.tsx` (`npm run brand`; it also runs the icon and share card scripts, and `prebuild` runs it when the source changed) |
 | `public/cheatsheets/` | `scripts/make-cheatsheets.tsx` |
-| app icons, `public/favicon.ico`, `app/icon.svg` | `scripts/make-icons.tsx` (`npm run brand` runs it) |
+| app icons, `public/favicon.ico`, `app/icon.svg`, `public/brand/monte-icon.svg`, the icon kit in `public/brand/kit/` | `scripts/brand-kit.mjs` from `components/brand/kit/mark.svg` and `brand.tokens.json` (`npm run brand` runs it first; its `targets` are the site's icon files) |
 | `lib/play/data/drawit.json` | `scripts/fetch-drawit.ts` (also run daily by `.github/workflows/refresh-data.yml`) |
 
 `lib/play/data/markets.json` is a saved snapshot of the 2026 midterms and no longer changes.

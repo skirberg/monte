@@ -45,6 +45,18 @@ What changed on [monte.markets](https://monte.markets), newest first. Only chang
 - Learn no longer shows "Pick up where you left off" for the same topic its path already marks Up next.
 - The drill and quick math cards are flat, like every other static card.
 
+## 2026-11-30: one source for every icon
+
+**Changed**
+- The Android maskable icon's curve is a little larger: as large as the central safe circle allows, where it had been well inside it. The tab icon and the app icons look the same as before.
+
+**Added**
+- An icon kit at [/brand/kit/](https://monte.markets/brand/kit/README.md): the app icon in its three colourways (the clay tile, clay on paper, and night), the curve alone in colour, black and white, the layers for Apple's Icon Composer and a tinted icon, each as SVG and a 1024 px PNG.
+
+**Tooling**
+- `scripts/brand-kit.mjs` draws the tab icon, favicon.ico, the Apple touch icon and the manifest icons from `components/brand/kit/mark.svg` (the curve from `logo-art.ts`, copied exactly) and `components/brand/kit/brand.tokens.json` (the colours, the curve's size and drop, the colourways). The site's icon files are its targets, `npm run brand` runs it before `make-brand.tsx`, and `npm run brand:check` (in CI) fails when any of them differs from what the sources draw. It renders with `@resvg/resvg-js` 2.6.2, a new dev dependency.
+- The new icons are pixel for pixel the old ones: the kit's 1024 icon against the old app icon drawing, and the new tab icon against the old one, differ in 0 values.
+
 ## 2026-11-22: every page fits a 320 px phone
 
 **Fixed**

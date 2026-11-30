@@ -15,9 +15,12 @@ import { tokens } from "./tokens";
 
 /** The code that draws the files. The data they show is hashed below, as data, so unrelated edits to those files do not count. */
 export const KIT_CODE = [
+  "components/brand/kit/brand.tokens.json",
+  "components/brand/kit/mark.svg",
   "components/brand/logo-art.ts",
   "components/brand/logo.tsx",
   "lib/board.ts",
+  "scripts/brand-kit.mjs",
   "scripts/make-brand.tsx",
   "scripts/make-icons.tsx",
   "scripts/make-og.tsx",

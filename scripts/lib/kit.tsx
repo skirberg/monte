@@ -17,9 +17,9 @@ import type { ColorName } from "@/lib/tokens";
 
 const h = React.createElement;
 const uri = (svg: string) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
-/** Render an SVG string to a PNG at exactly w x h, transparent where the SVG is. */
+/** Render an SVG string to a PNG at exactly w x h, transparent where the SVG is (any size the SVG names is replaced). */
 const svgPng = (svg: string, w: number, hgt: number) =>
-  sharp(Buffer.from(svg.replace("<svg ", `<svg width="${w}" height="${hgt}" `))).png({ compressionLevel: 9 }).toBuffer();
+  sharp(Buffer.from(svg.replace(/^<svg([^>]*?) width="[\d.]+" height="[\d.]+"/, "<svg$1").replace("<svg ", `<svg width="${w}" height="${hgt}" `))).png({ compressionLevel: 9 }).toBuffer();
 
 type Palette = { paper: string; sand: string; ink: string; muted: string; clay: string; line: string; lineStrong: string };
 export function palette(theme: Theme): Palette {

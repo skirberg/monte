@@ -1,10 +1,10 @@
 {
  "name": "Monte",
  "url": "https://monte.markets/brand/",
- "version": "2026-11-23.09a7ea9",
- "date": "2026-11-23",
- "commit": "09a7ea9",
- "source": "b6cc7d1c23db519f7c85818716513262460702ca781e4bab433d655464859cb7",
+ "version": "2026-11-30.7c65830",
+ "date": "2026-11-30",
+ "commit": "7c65830",
+ "source": "4a17a8cee358370f2ac0334293898414517b20e76e849540edf1dd81b06b2e0f",
  "fonts": [
   {
    "family": "Azeret Mono",
@@ -37,56 +37,56 @@
    "url": "/brand/app/apple-touch-icon.png",
    "width": 180,
    "height": 180,
-   "bytes": 2402,
-   "sha256": "268885127a2932295807e9d365991672b4bcfd024e0d192d7fece59110549ba6"
+   "bytes": 1698,
+   "sha256": "4e7896a1311840d67b7e721f624992030dba905f54f3daa18b11273eb46a6d23"
   },
   {
    "path": "app/favicon.ico",
    "url": "/brand/app/favicon.ico",
    "width": 48,
    "height": 48,
-   "bytes": 1734,
-   "sha256": "2dbe09e2fb8406334ca1b6517c62e8f92456fa60ebbd2842dc70a43d5bc24460"
+   "bytes": 1859,
+   "sha256": "19c2587c80ec6e130e56cd550ea67f1d8858c8ddbb42a6e6629e7083c9b6b03a"
   },
   {
    "path": "app/favicon.svg",
    "url": "/brand/app/favicon.svg",
-   "width": 512,
-   "height": 512,
-   "bytes": 1640,
-   "sha256": "312611c66f1b91ab8aefcdfd71eb2257d20c8d116358534a396ed8d788317223"
+   "width": 1024,
+   "height": 1024,
+   "bytes": 1659,
+   "sha256": "e969690086b04f2f6cdec82d5d39572e4380fc72c3123901c91a707c775d9ad7"
   },
   {
    "path": "app/icon-1024.png",
    "url": "/brand/app/icon-1024.png",
    "width": 1024,
    "height": 1024,
-   "bytes": 32867,
-   "sha256": "1d2d8dfdfef57d3c8a15bff40c5090e3366ae4fb19a91fe304d20ee61d1959bd"
+   "bytes": 13121,
+   "sha256": "caf35c50d4f51f46b9ba17c0767788b9b79951b4dc29f1664483d36cfac9b76c"
   },
   {
    "path": "app/icon-192.png",
    "url": "/brand/app/icon-192.png",
    "width": 192,
    "height": 192,
-   "bytes": 2672,
-   "sha256": "d8207cae747efe8a70919b88e08f3e8f0f214a1f85ac65db47200757ef1ff92b"
+   "bytes": 1779,
+   "sha256": "1d64e5b26020d20c1d7b724df91a75dd6596d4d6d8ba5c8a2eb5b5dceffab24e"
   },
   {
    "path": "app/icon-512.png",
    "url": "/brand/app/icon-512.png",
    "width": 512,
    "height": 512,
-   "bytes": 10947,
-   "sha256": "54a6cf40cd68d4858f41c4ee342fca3b285b3df56372448f0c601010e27806e7"
+   "bytes": 5255,
+   "sha256": "1201be55866fd7a41ba2e291a5b76c40e1cf415bed14fbac15d70eb3025bd4d0"
   },
   {
    "path": "app/icon-maskable-512.png",
    "url": "/brand/app/icon-maskable-512.png",
    "width": 512,
    "height": 512,
-   "bytes": 10017,
-   "sha256": "de8bf4aee1786dd5fa713818654579cda421afa7fd13e63685c254c41037b6b5"
+   "bytes": 4880,
+   "sha256": "34f7b91ebbc71d5c48cc70957d991740205a785984fd81bb210e8cb731af7799"
   },
   {
    "path": "colors/colors.md",
@@ -131,8 +131,8 @@
   {
    "path": "kit.zip",
    "url": "/brand/kit.zip",
-   "bytes": 1327778,
-   "sha256": "24974eb5d8679ead2c0dfa93c47ea7f9f5e0d5f0c5915bd34bd773274bd37526"
+   "bytes": 1313888,
+   "sha256": "18bc896ffb1c8fa1458a3ca21a2922e51003200191426f39ddff39f28b9358c4"
   },
   {
    "path": "logo/monte-logo-black-1024.png",
@@ -401,10 +401,10 @@
   {
    "path": "mark/monte-mark-tile.svg",
    "url": "/brand/mark/monte-mark-tile.svg",
-   "width": 512,
-   "height": 512,
-   "bytes": 1640,
-   "sha256": "312611c66f1b91ab8aefcdfd71eb2257d20c8d116358534a396ed8d788317223"
+   "width": 1024,
+   "height": 1024,
+   "bytes": 1659,
+   "sha256": "e969690086b04f2f6cdec82d5d39572e4380fc72c3123901c91a707c775d9ad7"
   },
   {
    "path": "mark/monte-mark-white-1024.png",
@@ -458,7 +458,7 @@
    "path": "README.txt",
    "url": "/brand/README.txt",
    "bytes": 3270,
-   "sha256": "36a26969b1b8b669e494a1f33695b66fbeb3df24d42a6cd9dad6023fd14d3c5c"
+   "sha256": "3a80301b55f254df544598854c25d0e496a1ba517b7cbccf1321c33cb57f2f2c"
   },
   {
    "path": "social/avatar-400.png",
@@ -593,18 +593,18 @@
   {
    "path": "app/icon.svg",
    "url": "/icon.svg",
-   "width": 512,
-   "height": 512,
-   "bytes": 1640,
-   "sha256": "312611c66f1b91ab8aefcdfd71eb2257d20c8d116358534a396ed8d788317223"
+   "width": 1024,
+   "height": 1024,
+   "bytes": 1659,
+   "sha256": "e969690086b04f2f6cdec82d5d39572e4380fc72c3123901c91a707c775d9ad7"
   },
   {
    "path": "public/apple-touch-icon.png",
    "url": "/apple-touch-icon.png",
    "width": 180,
    "height": 180,
-   "bytes": 2402,
-   "sha256": "268885127a2932295807e9d365991672b4bcfd024e0d192d7fece59110549ba6"
+   "bytes": 1698,
+   "sha256": "4e7896a1311840d67b7e721f624992030dba905f54f3daa18b11273eb46a6d23"
   },
   {
    "path": "public/brand/marks/ab-test.svg",
@@ -763,16 +763,16 @@
    "url": "/brand/monte-icon.png",
    "width": 1024,
    "height": 1024,
-   "bytes": 32867,
-   "sha256": "1d2d8dfdfef57d3c8a15bff40c5090e3366ae4fb19a91fe304d20ee61d1959bd"
+   "bytes": 13121,
+   "sha256": "caf35c50d4f51f46b9ba17c0767788b9b79951b4dc29f1664483d36cfac9b76c"
   },
   {
    "path": "public/brand/monte-icon.svg",
    "url": "/brand/monte-icon.svg",
-   "width": 512,
-   "height": 512,
-   "bytes": 1640,
-   "sha256": "312611c66f1b91ab8aefcdfd71eb2257d20c8d116358534a396ed8d788317223"
+   "width": 1024,
+   "height": 1024,
+   "bytes": 1659,
+   "sha256": "e969690086b04f2f6cdec82d5d39572e4380fc72c3123901c91a707c775d9ad7"
   },
   {
    "path": "public/brand/monte-logo-dark.png",
@@ -827,32 +827,32 @@
    "url": "/favicon.ico",
    "width": 48,
    "height": 48,
-   "bytes": 1734,
-   "sha256": "2dbe09e2fb8406334ca1b6517c62e8f92456fa60ebbd2842dc70a43d5bc24460"
+   "bytes": 1859,
+   "sha256": "19c2587c80ec6e130e56cd550ea67f1d8858c8ddbb42a6e6629e7083c9b6b03a"
   },
   {
    "path": "public/icon-192.png",
    "url": "/icon-192.png",
    "width": 192,
    "height": 192,
-   "bytes": 2672,
-   "sha256": "d8207cae747efe8a70919b88e08f3e8f0f214a1f85ac65db47200757ef1ff92b"
+   "bytes": 1779,
+   "sha256": "1d64e5b26020d20c1d7b724df91a75dd6596d4d6d8ba5c8a2eb5b5dceffab24e"
   },
   {
    "path": "public/icon-512.png",
    "url": "/icon-512.png",
    "width": 512,
    "height": 512,
-   "bytes": 10947,
-   "sha256": "54a6cf40cd68d4858f41c4ee342fca3b285b3df56372448f0c601010e27806e7"
+   "bytes": 5255,
+   "sha256": "1201be55866fd7a41ba2e291a5b76c40e1cf415bed14fbac15d70eb3025bd4d0"
   },
   {
    "path": "public/icon-maskable-512.png",
    "url": "/icon-maskable-512.png",
    "width": 512,
    "height": 512,
-   "bytes": 10017,
-   "sha256": "de8bf4aee1786dd5fa713818654579cda421afa7fd13e63685c254c41037b6b5"
+   "bytes": 4880,
+   "sha256": "34f7b91ebbc71d5c48cc70957d991740205a785984fd81bb210e8cb731af7799"
   },
   {
    "path": "public/og.png",

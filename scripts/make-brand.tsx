@@ -1,4 +1,4 @@
-// The brand, from one source to every file: the app icons (scripts/make-icons.tsx), the share cards
+// The brand, from one source to every file: the app icons (scripts/brand-kit.mjs, read by scripts/make-icons.tsx), the share cards
 // (scripts/make-og.tsx), the brand files on /brand/, every game's and decision's mark, and the brand kit in
 // public/brand/ (logo, mark, app, social, email, colors, README.txt, kit.zip and kit.json). All of it is drawn from
 // the one logo drawing (components/brand/logo.tsx), the colour tokens (tokens/monte.tokens.json), the words in lib/brand.ts
@@ -20,7 +20,7 @@ import { ToolMark } from "@/components/decide/tool-mark";
 import { GAMES } from "@/lib/site-data";
 import { TOOLS } from "@/lib/decide/tools";
 import { SITE_URL } from "@/lib/seo";
-import { icons, iconPng, tile } from "./make-icons";
+import { icon1024 as kitIcon1024, icons, iconPng, tile } from "./make-icons";
 import { shareCards } from "./make-og";
 import { FETCHED, monteFonts } from "./lib/fonts";
 import { colorFiles, emailFiles, logoFiles, markFiles, palette, readme, socialFiles } from "./lib/kit";
@@ -109,8 +109,8 @@ async function generate(source: string) {
   const version = `${date}.${commit}`;
 
   const fonts = await monteFonts();
-  const site = new Map<string, Buffer>([...(await icons()), ...(await shareCards())]);
-  const icon1024 = await iconPng(1024, 0.92);
+  const site = new Map<string, Buffer>([...icons(), ...(await shareCards())]);
+  const icon1024 = kitIcon1024();
   for (const [p, b] of await legacy(icon1024)) site.set(p, b);
 
   // The kit, in the shared layout. app/ holds byte-for-byte copies of what the site serves.
