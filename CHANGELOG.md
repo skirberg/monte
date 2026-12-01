@@ -2,6 +2,13 @@
 
 What changed on [monte.markets](https://monte.markets), newest first. Only changes a visitor would notice, plus the tooling a contributor needs to know about.
 
+## 2026-12-01: How it's built, redrawn
+
+**Changed**
+- [How it's built](https://monte.markets/built/) uses one list style from top to bottom: hairline rows for the stack, the checks, the open data and your privacy, figures between hairlines, and the three typefaces on a rule. No tiles or boxes.
+- Grains drop onto their line and settle there, on How it's built and on About's history. The small dots in every game and decision drawing grow in without the bounce.
+- [About](https://monte.markets/about/)'s Made by sits on sand instead of black, its promise icons are ink, and its history reads at a quieter size.
+
 ## 2026-12-01: one frame per kind of page
 
 **Changed**

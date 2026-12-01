@@ -119,7 +119,7 @@ export default function AboutPage() {
             {PROMISES.map(({ k, href, Icon }) => (
               <li key={k}>
                 <a href={href} {...(href?.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className="group grid min-h-11 content-start gap-3 py-2">
-                  <Icon className="size-6 text-clay" aria-hidden />
+                  <Icon className="size-6 text-ink" aria-hidden />
                   <span className="font-display text-xl font-semibold leading-tight underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-ink">{k}</span>
                 </a>
               </li>
@@ -152,14 +152,14 @@ export default function AboutPage() {
                 <time className="col-start-2 font-mono text-sm text-ink-muted tabular-nums md:col-start-1 md:row-start-1 md:pt-1 md:text-right">{t.when}</time>
                 <span
                   aria-hidden
-                  className={cn("ga-pop col-start-1 row-span-2 row-start-1 mt-2 size-[11px] rounded-full ring-4 ring-paper md:col-start-2 md:row-span-1", i === TIMELINE.length - 1 ? "bg-clay" : "bg-ink")}
+                  className={cn("ga-drop col-start-1 row-span-2 row-start-1 mt-2 size-[11px] rounded-full ring-4 ring-paper md:col-start-2 md:row-span-1", i === TIMELINE.length - 1 ? "bg-clay" : "bg-ink")}
                   style={at(i + 1)}
                 />
                 {/* The title on the line; what changed, one tap away. */}
                 <details className="group col-start-2 md:col-start-3 md:row-start-1">
                   <summary className="flex min-h-11 cursor-pointer list-none items-start gap-2 [&::-webkit-details-marker]:hidden">
-                    <h3 className="font-display text-heading font-semibold leading-tight">{t.title}</h3>
-                    <ChevronDown aria-hidden className="mt-2 size-4 flex-none text-ink-muted transition-transform duration-200 group-open:rotate-180" />
+                    <h3 className="font-display text-xl font-semibold leading-tight">{t.title}</h3>
+                    <ChevronDown aria-hidden className="mt-1 size-4 flex-none text-ink-muted transition-transform duration-200 group-open:rotate-180" />
                   </summary>
                   <p className="max-w-measure pb-1 text-ink-muted">{t.body}</p>
                 </details>
@@ -178,15 +178,15 @@ export default function AboutPage() {
 
         {/* Who makes it */}
         <Section aria-labelledby="maker-t" inner={`${grid} gap-y-6`}>
-          <div className="col-span-4 grid gap-6 rounded-stage bg-ink p-6 text-paper sm:p-8 md:col-span-12 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:p-10">
+          <div className="col-span-4 grid gap-6 rounded-stage bg-sand p-6 sm:p-8 md:col-span-12 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:p-10">
             <div className="grid gap-4">
-              <span aria-hidden className="grid size-14 place-items-center rounded-full bg-paper font-display text-xl font-semibold text-ink">
+              <span aria-hidden className="grid size-14 place-items-center rounded-full bg-ink font-display text-xl font-semibold text-paper">
                 SK
               </span>
               <h2 id="maker-t" className={h2} style={{ fontVariationSettings: "'wdth' 84" }}>
                 Made by {MAKER}
               </h2>
-              <p className="max-w-measure-short text-lead text-paper/80">
+              <p className="max-w-measure-short text-lead text-ink-muted">
                 {REPO_PUBLIC ? "Built in the open on GitHub and hosted on Vercel. The code is there to read, to reuse and to fix." : "Built on GitHub and hosted on Vercel."}
               </p>
             </div>
@@ -194,7 +194,7 @@ export default function AboutPage() {
               <a href={PROFILE} target="_blank" rel="noreferrer" className={btn.ghost}>
                 <Logo id="github" className="size-5" /> @skirberg
               </a>
-              <a href={REPORT_URL} target={REPORT_TARGET} rel="noreferrer" className="btn border border-paper/40 text-paper hover:border-paper hover:bg-paper/10">
+              <a href={REPORT_URL} target={REPORT_TARGET} rel="noreferrer" className={btn.ghost}>
                 Report a mistake
               </a>
             </div>

@@ -438,12 +438,12 @@
    has one move. It plays while its card is hovered, focused or pressed, and once when a game's own page opens
    (.ga-play). --i staggers the parts. At rest every mark is the finished drawing, so reduced motion shows it still. */
 .ga .ga-draw { stroke-dasharray: 1; }
-.ga :is(.ga-pop, .ga-flip, .ga-grow, .ga-grow-l, .ga-swing, .ga-hop, .ga-spin, .ga-spin-back, .ga-tilt, .ga-rise) {
+.ga :is(.ga-pop, .ga-drop, .ga-flip, .ga-grow, .ga-grow-l, .ga-swing, .ga-hop, .ga-spin, .ga-spin-back, .ga-tilt, .ga-rise) {
   transform-box: fill-box;
   transform-origin: center;
 }
 .ga :is(.ga-grow-l, .ga-swing) { transform-origin: left center; }
-.ga :is(.ga-tilt, .ga-rise) { transform-origin: center bottom; }
+.ga :is(.ga-tilt, .ga-rise, .ga-drop) { transform-origin: center bottom; }
 @media (prefers-reduced-motion: no-preference) {
   :is(.group:hover, .group:focus-visible, .group:active) .ga :is(.ga-draw, .ga-pop, .ga-flip, .ga-grow, .ga-grow-l, .ga-swing, .ga-hop, .ga-fade, .ga-tilt, .ga-rise),
   .ga-play :is(.ga-draw, .ga-pop, .ga-flip, .ga-grow, .ga-grow-l, .ga-swing, .ga-hop, .ga-fade, .ga-tilt, .ga-rise) {
@@ -454,6 +454,7 @@
   }
   :is(.group:hover, .group:focus-visible, .group:active) .ga .ga-draw, .ga-play .ga-draw { animation-name: ga-draw; }
   :is(.group:hover, .group:focus-visible, .group:active) .ga .ga-pop, .ga-play .ga-pop { animation-name: ga-pop; animation-duration: 0.45s; }
+  :is(.group:hover, .group:focus-visible, .group:active) .ga .ga-drop, .ga-play .ga-drop { animation: ga-drop 0.6s linear both; animation-delay: calc(var(--i, 0) * 70ms); }
   :is(.group:hover, .group:focus-visible, .group:active) .ga .ga-flip, .ga-play .ga-flip { animation-name: ga-flip; animation-duration: 0.5s; }
   :is(.group:hover, .group:focus-visible, .group:active) .ga :is(.ga-grow, .ga-grow-l), .ga-play :is(.ga-grow, .ga-grow-l) { animation-name: ga-grow; animation-duration: 0.55s; }
   :is(.group:hover, .group:focus-visible, .group:active) .ga .ga-swing, .ga-play .ga-swing { animation-name: ga-swing; animation-duration: 1.4s; }
@@ -465,7 +466,16 @@
   :is(.group:hover, .group:focus-visible, .group:active) .ga .ga-spin-back, .ga-play .ga-spin-back { animation: ga-spin-back 1.6s var(--ease-settle) both; }
 }
 @keyframes ga-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes ga-pop { from { scale: 0; opacity: 0; } 70% { scale: 1.25; opacity: 1; } to { scale: 1; } }
+/* Grains settle, they do not bounce (DESIGN.md, Motion): a pop grows in without overshoot, and a drop falls with
+   gravity onto its line, lands, gives a little and comes to rest (Dec 1 2026). */
+@keyframes ga-pop { from { scale: 0.3; opacity: 0; } to { scale: 1; opacity: 1; } }
+@keyframes ga-drop {
+  from { translate: 0 -18px; opacity: 0; animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  15% { opacity: 1; }
+  65% { translate: 0 0; scale: 1.12 0.86; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+  82% { translate: 0 -2px; scale: 1; }
+  to { translate: 0 0; scale: 1; opacity: 1; }
+}
 @keyframes ga-flip { 50% { scale: 0 1; } }
 @keyframes ga-grow { from { scale: 0 1; } to { scale: 1 1; } }
 @keyframes ga-swing { 35%, 70% { scale: 0.12 1; } }

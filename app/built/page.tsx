@@ -179,11 +179,12 @@ function Pipeline() {
   return (
     <ol className="ga ga-play relative grid gap-8 md:grid-cols-4 md:gap-gutter">
       {/* The line the grains sit on: down the side on a phone, across the top from md. */}
-      <span aria-hidden className="ga-fade absolute bottom-2 left-[5px] top-2 w-px bg-line-strong md:hidden" />
-      <span aria-hidden className="ga-grow-l absolute inset-x-0 top-[5px] hidden h-px bg-line-strong md:block" />
+      {/* The ground is there first; then each stage's grain drops onto it and settles (DESIGN.md, Motion). */}
+      <span aria-hidden className="absolute bottom-2 left-[5px] top-2 w-px bg-line-strong md:hidden" />
+      <span aria-hidden className="absolute inset-x-0 top-[5px] hidden h-px bg-line-strong md:block" />
       {STAGES.map((st, i) => (
         <li key={st.name} className="relative grid grid-cols-[11px_minmax(0,1fr)] content-start gap-x-5 md:grid-cols-1 md:gap-y-5">
-          <span aria-hidden className="ga-pop mt-2 size-[11px] rounded-full bg-clay ring-4 ring-paper md:mt-0" style={at(i * 2 + 3)} />
+          <span aria-hidden className="ga-drop mt-2 size-[11px] rounded-full bg-clay ring-4 ring-paper md:mt-0" style={at(i * 3 + 2)} />
           <div className="grid content-start gap-1.5">
             <h3 className="font-display text-heading font-semibold leading-tight">{st.name}</h3>
             <p className="text-ink-muted">{st.line}</p>
@@ -249,11 +250,37 @@ const CREDITS: { k: string; v: React.ReactNode }[] = [
   },
 ];
 
-const tile = "rounded-card border border-line bg-paper";
-const tileLink = cn(tile, "group transition-colors hover:border-ink hover:bg-sand");
 const muted = "text-xs text-ink-muted";
 /** An address breaks after its dots (mcp.monte. / markets) on a narrow phone, so it wraps instead of pushing the page sideways. */
 const address = (s: string) => (/\s/.test(s) ? s : s.split(/(?<=\.)/).flatMap((part, i) => (i ? [<wbr key={i} />, part] : [part])));
+
+/** The page's one list: hairline rows in columns, like a table with no box around it. */
+function Rows({ two, children }: { two?: boolean; children: React.ReactNode }) {
+  return <ul className={cn("grid gap-x-gutter border-t border-line sm:grid-cols-2", !two && "xl:grid-cols-3")}>{children}</ul>;
+}
+
+function Row({ icon, name, sub, href }: { icon: React.ReactNode; name: string; sub?: React.ReactNode; href?: string }) {
+  const inner = (
+    <>
+      {icon}
+      <span className="text-sm font-medium">{name}</span>
+      {href && <ArrowUpRight className="size-3.5 shrink-0 text-ink-muted opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />}
+      {sub && <span className="ml-auto min-w-0 text-right text-xs text-ink-muted [overflow-wrap:anywhere]">{sub}</span>}
+    </>
+  );
+  const cls = "flex min-h-12 items-center gap-3 py-2";
+  return (
+    <li className="border-b border-line">
+      {href ? (
+        <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noreferrer" : undefined} className={cn(cls, "group -mx-2 rounded-inner px-2 transition-colors hover:bg-sand")}>
+          {inner}
+        </a>
+      ) : (
+        <div className={cls}>{inner}</div>
+      )}
+    </li>
+  );
+}
 
 function Part({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -321,13 +348,16 @@ export default function Built() {
           <Pipeline />
         </Part>
 
+        {/* One list style for the whole page (Dec 1 2026): hairline rows, name on the left, what it does on the right,
+            as Context7 lists its libraries and Hugging Face its models. Space makes the groups; no tiles, no boxes. */}
         <Part title="What's here">
-          <ul className="grid grid-cols-2 border-l border-t border-line sm:grid-cols-4 xl:grid-cols-8">
+          {/* Figures split by hairlines, as GitHub sets its own counts: no box around each one. */}
+          <ul className="grid grid-cols-2 gap-y-6 sm:grid-cols-4 xl:grid-cols-8">
             {HERE.map(({ n, label, href }) => (
-              <li key={label} className="border-b border-r border-line">
-                <a href={href} className="group flex h-full flex-col gap-2 p-4 transition-colors hover:bg-sand sm:p-5">
-                  <span className="font-mono text-figure font-medium leading-none tracking-tight tabular-nums text-clay-ink">{n}</span>
-                  <span className="text-sm text-ink-muted transition-colors group-hover:text-ink">{label}</span>
+              <li key={label} className="border-l border-line pl-4">
+                <a href={href} className="group grid gap-1">
+                  <span className="font-mono text-4xl font-medium leading-none tracking-tight tabular-nums text-clay-ink">{n}</span>
+                  <span className="text-sm text-ink-muted underline-offset-4 transition-colors group-hover:text-ink group-hover:underline">{label}</span>
                 </a>
               </li>
             ))}
@@ -337,61 +367,50 @@ export default function Built() {
         <Part title="Stack">
           <div className="grid gap-8">
             {STACK.map((grp) => (
-              <div key={grp.name} className="grid gap-3 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-gutter">
-                <h3 className="text-sm font-medium text-ink-muted lg:pt-5">{grp.name}</h3>
-                <ul className="grid grid-cols-2 border-l border-t border-line sm:grid-cols-3 xl:grid-cols-4">
+              <div key={grp.name} className="grid gap-2 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-gutter">
+                <h3 className="text-sm font-medium text-ink-muted lg:pt-3.5">{grp.name}</h3>
+                <Rows>
                   {grp.tools.map((t) => (
-                    <li key={t.name} className="border-b border-r border-line">
-                      <a href={t.href} target="_blank" rel="noreferrer" className="group flex h-full min-h-16 items-center gap-3 p-3 transition-colors hover:bg-sand sm:p-4">
-                        {"logo" in t ? <Logo id={t.logo} className="size-6 shrink-0" /> : <t.Icon className="size-6 shrink-0" aria-hidden />}
-                        <span className="grid min-w-0">
-                          <span className="flex items-center gap-1 text-sm font-medium">
-                            {t.name}
-                            <ArrowUpRight className="size-3.5 shrink-0 text-ink-muted opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
-                          </span>
-                          <span className={muted}>{t.role}</span>
-                        </span>
-                      </a>
-                    </li>
+                    <Row
+                      key={t.name}
+                      href={t.href}
+                      icon={"logo" in t ? <Logo id={t.logo} className="size-5 shrink-0" /> : <t.Icon className="size-5 shrink-0" aria-hidden />}
+                      name={t.name}
+                      sub={t.role}
+                    />
                   ))}
-                </ul>
+                </Rows>
               </div>
             ))}
           </div>
         </Part>
 
         <Part title="Type">
-          <ul className="grid gap-2 sm:grid-cols-3 sm:gap-3">
+          <ul className="grid gap-6 sm:grid-cols-3 sm:gap-gutter">
             {FONTS.map((f) => (
-              <li key={f.name} className={cn(tile, "flex items-center gap-5 p-5 sm:flex-col sm:items-start sm:gap-8 sm:p-6")}>
-                <span aria-hidden="true" className={cn("w-20 shrink-0 text-title leading-none sm:w-auto", f.cls)}>
+              <li key={f.name} className="grid gap-3 border-t border-line pt-4">
+                <span aria-hidden="true" className={cn("text-display leading-none", f.cls)}>
                   {f.sample}
                 </span>
-                <span className="grid">
-                  <b className="font-semibold">{f.name}</b>
+                <span className="flex items-baseline justify-between gap-3">
+                  <b className="text-sm font-semibold">{f.name}</b>
                   <span className={muted}>{f.role}</span>
                 </span>
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-sm text-ink-muted">Free under the SIL Open Font License, served from this site.</p>
+          <p className="mt-4 text-sm text-ink-muted">Free under the SIL Open Font License, served from this site.</p>
         </Part>
 
         <Part title="What keeps it honest">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-gutter">
             <div className="lg:col-span-7">
               <h3 className="mb-2 text-sm font-medium text-ink-muted">On every change</h3>
-              <ul className="grid sm:grid-cols-2 sm:gap-x-6">
+              <Rows two>
                 {CHECKS.map(({ name, sub, Icon }) => (
-                  <li key={name} className="flex min-h-14 items-center gap-3 border-b border-line py-2">
-                    <Icon className="size-5 shrink-0 text-ink" aria-hidden />
-                    <span className="grid">
-                      <b className="text-sm font-semibold">{name}</b>
-                      <span className={muted}>{sub}</span>
-                    </span>
-                  </li>
+                  <Row key={name} icon={<Icon className="size-5 shrink-0" aria-hidden />} name={name} sub={sub} />
                 ))}
-              </ul>
+              </Rows>
               <p className="mt-3 text-sm text-ink-muted">
                 All run in <code className="font-mono text-symbol">npm run check</code>, and on every pull request.
               </p>
@@ -399,10 +418,10 @@ export default function Built() {
             <div className="lg:col-span-5">
               <h3 className="mb-4 text-sm font-medium text-ink-muted">On its own</h3>
               <ol className="ga ga-play relative grid gap-5 pl-8">
-                <span aria-hidden className="ga-fade absolute bottom-3 left-[5px] top-2 w-px bg-line-strong" />
+                <span aria-hidden className="absolute bottom-3 left-[5px] top-2 w-px bg-line-strong" />
                 {AUTOMATION.map(({ when, what }, i) => (
                   <li key={when} className="relative">
-                    <span aria-hidden className="ga-pop absolute -left-8 top-1.5 size-[11px] rounded-full bg-clay ring-4 ring-paper" style={at(i + 1)} />
+                    <span aria-hidden className="ga-drop absolute -left-8 top-1.5 size-[11px] rounded-full bg-clay ring-4 ring-paper" style={at(i + 2)} />
                     <b className="block text-sm font-semibold">{when}</b>
                     <span className="text-sm text-ink-muted">{what}</span>
                   </li>
@@ -413,44 +432,23 @@ export default function Built() {
         </Part>
 
         <Part title="Open data">
-          <ul className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-4">
+          <Rows>
             {OPEN.map(({ name, sub, href, Icon }) => (
-              <li key={name}>
-                <a href={href} className={cn(tileLink, "flex h-full items-center gap-3 p-4")}>
-                  <Icon className="size-5 shrink-0 text-ink-muted transition-colors group-hover:text-ink" aria-hidden />
-                  <span className="grid min-w-0">
-                    <b className="text-sm font-semibold">{name}</b>
-                    <span className={cn(muted, "[overflow-wrap:anywhere]")}>{address(sub)}</span>
-                  </span>
-                </a>
-              </li>
+              <Row key={name} href={href} icon={<Icon className="size-5 shrink-0 text-ink-muted" aria-hidden />} name={name} sub={address(sub)} />
             ))}
-          </ul>
+          </Rows>
           <p className="mt-3 text-sm text-ink-muted">{REPO_PUBLIC ? "Lessons and data are CC BY 4.0, the code is MIT." : "Lessons and data are CC BY 4.0."}</p>
         </Part>
 
         <Part title="Your progress and privacy">
-          <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-4">
+          <Rows>
             {PROGRESS.map(({ label, sub, Icon }) => (
-              <li key={label} className="flex min-h-14 items-center gap-3">
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-sand">
-                  <Icon className="size-5" aria-hidden />
-                </span>
-                <span className="grid min-w-0">
-                  <b className="text-sm font-semibold">{label}</b>
-                  <span className={muted}>{sub}</span>
-                </span>
-              </li>
+              <Row key={label} icon={<Icon className="size-5 shrink-0" aria-hidden />} name={label} sub={sub} />
             ))}
-          </ul>
-          <ul className="mt-4 grid gap-x-6 gap-y-1 border-t border-line pt-4 sm:grid-cols-2 lg:grid-cols-4">
             {ACCESS.map(({ label, Icon }) => (
-              <li key={label} className="flex min-h-11 items-center gap-3">
-                <Icon className="size-5 shrink-0 text-ink-muted" aria-hidden />
-                <span>{label}</span>
-              </li>
+              <Row key={label} icon={<Icon className="size-5 shrink-0 text-ink-muted" aria-hidden />} name={label} />
             ))}
-          </ul>
+          </Rows>
           <p className="mt-3 text-sm text-ink-muted">Progress is stored in this browser only. Vercel Web Analytics counts visits and a few anonymous actions, and stores nothing on your device.</p>
         </Part>
 
