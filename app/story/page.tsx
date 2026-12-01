@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Motion, Reveal } from "@/components/landing/motion-bits";
@@ -308,10 +308,11 @@ function StoryItem({ s }: { s: Story }) {
             >
               {s.title}
             </h3>
-            <div className="mt-3.5 max-w-measure rounded-card bg-sand px-4 pb-1.5 pt-3 md:px-6 lg:mt-6 lg:pb-3 lg:pt-4">
-              <p className="text-sm font-medium text-ink-muted">The idea</p>
+            {/* The idea is the story's own line under its title (Dec 1 2026): fourteen identical sand boxes, each with a
+                "The idea" label over it, read as a template. The line on the left already holds the stories together. */}
+            <div className="mt-3 max-w-measure lg:mt-4">
               <p
-                className="mt-0.5 font-display text-lg lg:mt-1 font-semibold leading-snug md:text-xl lg:text-2xl"
+                className="font-display text-lg font-semibold leading-snug text-ink-muted md:text-xl lg:text-2xl"
                 style={{ fontVariationSettings: "'wdth' 92" }}
               >
                 {s.idea}
@@ -319,7 +320,7 @@ function StoryItem({ s }: { s: Story }) {
               {/* block w-fit, not inline-block: the --spacing-block token makes Tailwind read inline-block as an inline size too */}
               <a
                 href={topicHref(s.topic)}
-                className="group mt-0.5 block w-fit py-3 text-sm font-medium leading-snug underline-offset-4 hover:underline md:text-base lg:mt-2 lg:py-2.5 lg:leading-6"
+                className="group mt-1 block w-fit py-3 text-sm font-medium leading-snug underline decoration-line-strong underline-offset-4 hover:decoration-ink md:text-base lg:py-2.5 lg:leading-6"
               >
                 Learn it in topic {t.n}: {nameHead}
                 {/* the last word rides with the arrow, so a wrap never leaves the arrow alone */}
@@ -370,7 +371,7 @@ export default function Story() {
       <SiteHeader mode="landing" />
       <main id="main" tabIndex={-1} className="outline-none">
         {/* ---------- opening ---------- */}
-        <header className="mx-auto w-full max-w-page px-gutter pb-section pt-block">
+        <header className="mx-auto w-full max-w-page px-gutter pb-block pt-block">
           <div>
             <h1
               className="rise font-display text-display font-semibold leading-none"
@@ -427,29 +428,26 @@ export default function Story() {
         </div>
 
         {/* ---------- where you already use it ---------- */}
-        <section aria-labelledby="everyday-uses" className="bg-ink py-section text-paper">
+        {/* Sand, not ink (Dec 1 2026): the one black band on the site read as another site. Hairline rows, as on How
+            it's built; the whole row is the link, so no arrow. */}
+        <section aria-labelledby="everyday-uses" className="mt-section bg-sand py-section">
           <div className="mx-auto w-full max-w-page px-gutter">
             <Reveal className="mb-block">
-              <div className="space-y-4">
-                <h2
-                  id="everyday-uses"
-                  className="font-display text-title font-semibold leading-none"
-                  style={{ fontVariationSettings: "'wdth' 84" }}
-                >
-                  Where you already use it
-                </h2>
-              </div>
+              <h2
+                id="everyday-uses"
+                className="font-display text-title font-semibold leading-none"
+                style={{ fontVariationSettings: "'wdth' 84" }}
+              >
+                Where you already use it
+              </h2>
             </Reveal>
-            <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-card bg-paper/15 lg:grid-cols-4">
+            <ul className="grid gap-x-gutter border-t border-line-strong lg:grid-cols-2">
               {EVERYDAY.map((e) => (
-                <li key={e.name} className="bg-ink">
-                  <a href={topicHref(e.topic)} className="group flex h-full flex-col gap-2 p-4 transition-colors hover:bg-paper/5 sm:min-h-40 sm:gap-3 sm:p-6">
-                    <span className="flex items-center justify-between gap-2 font-display text-xl font-semibold sm:gap-3 sm:text-2xl">
-                      {e.name}
-                      <ArrowUpRight className="size-4 shrink-0 text-paper/40 sm:size-5 transition-colors group-hover:text-clay" />
-                    </span>
-                    <span className="text-sm leading-snug text-paper/70 sm:text-base sm:leading-normal">{e.line}</span>
-                    <span className="mt-auto text-xs text-paper/70 sm:text-sm">Topic {topicOf(e.topic).n}</span>
+                <li key={e.name} className="border-b border-line-strong">
+                  <a href={topicHref(e.topic)} className="group grid min-h-16 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 py-4 sm:grid-cols-[9rem_minmax(0,1fr)_auto]">
+                    <span className="col-start-1 row-start-1 font-display text-xl font-semibold underline-offset-4 group-hover:underline">{e.name}</span>
+                    <span className="col-span-2 row-start-2 text-ink-muted sm:col-span-1 sm:col-start-2 sm:row-start-1">{e.line}</span>
+                    <span className="col-start-2 row-start-1 whitespace-nowrap font-mono text-xs text-ink-muted tabular-nums sm:col-start-3">Topic {topicOf(e.topic).n}</span>
                   </a>
                 </li>
               ))}

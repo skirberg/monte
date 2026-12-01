@@ -1,7 +1,9 @@
 # Runs the checks that gate a change (AGENTS.md, "Commands") on every pull request and every push to main:
 # the unit tests, TypeScript, ESLint, the design token check, the design scale check and the brand check (every icon, share card and kit file
 # redrawn from its source and compared byte for byte), then the static build with its contrast and smoke
-# checks, then the MCP server's own test, which builds it and calls every tool.
+# checks, then the MCP server's own test, which builds it and calls every tool. Two more jobs run beside it on their
+# own build: qa (axe at WCAG 2.2 AA on every route at four widths in both themes, and every page at 320 px) and
+# Lighthouse (accessibility and SEO at 100, best practices at 95, layout shift and the largest paint on budget).
 name: CI
 
 on:
@@ -72,3 +74,56 @@ jobs:
       - name: MCP server
         run: npm test
         working-directory: mcp
+
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install the site
+        run: npm ci
+
+      - name: Build the static site
+        run: npm run build
+
+      - name: Accessibility and layout on every page
+        run: npm run qa
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install the site
+        run: npm ci
+
+      - name: Build the static site
+        run: npm run build
+
+      # Twelve pages, three runs each, measured with real throttling (lighthouserc.json): the simulated mode counts
+      # React's streamed reveal as waiting on every script and reports a largest paint four times the measured one.
+      - name: Lighthouse
+        uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18 # v12
+        with:
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true

@@ -21,6 +21,8 @@ export const metadata: Metadata = pageMeta("/brand/", "Brand", "The Monte brand 
 
 const h2 = "font-display text-headline font-semibold leading-none";
 const card = "rounded-card border border-line bg-paper p-5 md:p-6";
+const rowList = "border-t border-line";
+const rowItem = "border-b border-line py-5";
 const small = "text-sm text-ink-muted";
 const fileLink = "inline-flex min-h-11 items-center underline decoration-line-strong underline-offset-4 hover:decoration-ink";
 // A link inside a sentence: running text, so it keeps the line's height.
@@ -107,7 +109,12 @@ export default function BrandPage() {
             </h1>
             <Wordmark className="h-14 sm:h-20" />
             <p className="font-display text-display font-semibold leading-none" style={{ fontVariationSettings: "'wdth' 78" }}>
-              {IDEA.line}
+              {/* One sentence a line, so "The" never ends a line alone (Dec 1 2026). */}
+              {IDEA.line.split(/(?<=\.) /).map((part) => (
+                <span key={part} className="block">
+                  {part}
+                </span>
+              ))}
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <a href={at("kit.zip")} download className="btn btn-primary">
@@ -133,7 +140,7 @@ export default function BrandPage() {
             <figure key={v.id} className="col-span-4 grid content-start gap-3 md:col-span-6 lg:col-span-3">
               <div className="grid aspect-[8/5] place-items-center rounded-stage border border-line p-8" style={{ background: GROUND[v.id] }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={at(`logo/monte-logo-${v.id}.svg`)} alt={`The Monte logo, ${v.name.toLowerCase()}`} className="h-10 w-auto sm:h-12" />
+                <img src={at(`logo/monte-logo-${v.id}.svg`)} alt={`The Monte logo, ${v.name.toLowerCase()}`} width={246} height={40} className="h-10 w-auto sm:h-12" />
               </div>
               <figcaption>
                 <p className="font-semibold">{v.name}</p>
@@ -175,7 +182,7 @@ export default function BrandPage() {
             <figure key={v.id} className="col-span-2 grid content-start gap-3 md:col-span-3">
               <div className="grid aspect-square place-items-center rounded-stage border border-line p-6" style={{ background: MARK_GROUND[v.id] }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={at(`mark/monte-mark-${v.id}.svg`)} alt={`The Monte mark, ${v.name.toLowerCase()}`} className="size-3/4" />
+                <img src={at(`mark/monte-mark-${v.id}.svg`)} alt={`The Monte mark, ${v.name.toLowerCase()}`} width={512} height={512} className="size-3/4" />
               </div>
               <figcaption>
                 <p className="font-semibold">{v.name}</p>
@@ -290,9 +297,10 @@ export default function BrandPage() {
         {/* Type */}
         <Section aria-labelledby="type-t" inner={`${grid} gap-y-6`}>
           <Head id="type-t" title="Type" line="Three free Google fonts, each with one job." />
-          <ul className="col-span-4 grid gap-3 md:col-span-12">
+          {/* Words sit on hairline rows, not in boxes (Dec 1 2026): only pictures earn a card (DESIGN.md, Words). */}
+          <ul className={`col-span-4 md:col-span-12 ${rowList}`}>
             {TYPE.map((t, i) => (
-              <li key={t.face} className={`grid gap-3 md:grid-cols-[14rem_1fr] md:items-center ${card}`}>
+              <li key={t.face} className={`grid gap-3 md:grid-cols-[14rem_1fr] md:items-center ${rowItem}`}>
                 <div>
                   <p className={small}>{t.role}</p>
                   <a href={FONT_LINKS[t.face]} className={`font-semibold ${fileLink}`}>
@@ -316,9 +324,9 @@ export default function BrandPage() {
         {/* Voice: each principle with a line the site really uses */}
         <Section aria-labelledby="voice-t" inner={`${grid} gap-y-6`}>
           <Head id="voice-t" title="Voice" line={VOICE.register} />
-          <ul className="col-span-4 grid gap-3 md:col-span-12">
+          <ul className={`col-span-4 md:col-span-12 ${rowList}`}>
             {VOICE.principles.map((v) => (
-              <li key={v.k} className={`grid gap-3 md:grid-cols-[14rem_1fr_1fr] md:items-start ${card}`}>
+              <li key={v.k} className={`grid gap-3 md:grid-cols-[14rem_1fr_1fr] md:items-start ${rowItem}`}>
                 <div>
                   <p className="font-semibold">{v.k}</p>
                   <p className={small}>{v.v}</p>
@@ -343,8 +351,8 @@ export default function BrandPage() {
               </li>
             ))}
           </ul>
-          <div className={`col-span-4 grid gap-4 md:col-span-12 md:grid-cols-2 ${card}`}>
-            <div>
+          <div className="col-span-4 grid gap-4 md:col-span-12 md:grid-cols-[14rem_1fr_1fr]">
+            <div className="md:col-start-2">
               <p className="mb-2 font-semibold">Sounds like Monte</p>
               <p className="flex flex-wrap gap-x-4 gap-y-1">
                 {VOICE.use.map((w) => (
@@ -389,22 +397,22 @@ export default function BrandPage() {
         {/* Describe Monte */}
         <Section aria-labelledby="about-t" inner={`${grid} gap-y-6`} last>
           <Head id="about-t" title="Describe Monte" line="For a directory, an article or a profile." />
-          {([
-            ["One line", BOILERPLATE.tagline],
-            ["The idea", IDEA.story],
-            ["Short", BOILERPLATE.short],
-            ["Long", BOILERPLATE.long],
-          ] as const).map(([k, v]) => (
-            <div key={k} className={`col-span-4 grid content-between gap-4 md:col-span-6 lg:col-span-3 ${card}`}>
-              <div className="grid gap-2">
-                <p className={small}>{k}</p>
-                <p>{v}</p>
-              </div>
-              <div>
-                <CopyText text={v} />
-              </div>
-            </div>
-          ))}
+          <ul className={`col-span-4 md:col-span-12 ${rowList}`}>
+            {([
+              ["One line", BOILERPLATE.tagline],
+              ["The idea", IDEA.story],
+              ["Short", BOILERPLATE.short],
+              ["Long", BOILERPLATE.long],
+            ] as const).map(([k, v]) => (
+              <li key={k} className={`grid gap-3 md:grid-cols-[14rem_minmax(0,1fr)_auto] md:items-start md:gap-gutter ${rowItem}`}>
+                <p className="font-semibold">{k}</p>
+                <p className="max-w-measure">{v}</p>
+                <div>
+                  <CopyText text={v} />
+                </div>
+              </li>
+            ))}
+          </ul>
         </Section>
       </main>
       <SiteFooter />

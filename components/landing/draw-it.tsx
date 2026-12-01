@@ -50,7 +50,21 @@ function readDaily(): DailyStore {
 export function DrawIt({ titleAs = "h3" }: { titleAs?: "h2" | "h3" }) {
   const today = useToday();
   const [practice, setPractice] = React.useState(false);
-  if (today === null) return <div className="aspect-[5/3] max-h-[420px] w-full rounded-stage bg-paper" aria-hidden="true" />;
+  // Before the date is known (the static page), hold the game's own shape: the title row, the chart at the height CSS
+  // gives it, the button row and yesterday's card. A 5:3 box was 260 px short on a phone, so the page jumped (Dec 1 2026).
+  if (today === null)
+    return (
+      <div className="grid gap-6" aria-hidden="true">
+        <div>
+          <div className="mb-3 h-10" />
+          <div className="rounded-stage bg-paper p-2 [container-type:inline-size] sm:p-4">
+            <div className="h-[clamp(240px,50cqi,400px)]" />
+          </div>
+          <div className="mt-5 h-12" />
+        </div>
+        <div className="h-[74px] rounded-card border border-line" />
+      </div>
+    );
   return practice ? <Practice titleAs={titleAs} onDaily={() => setPractice(false)} /> : <DailyChart key={today} titleAs={titleAs} day={today} onMore={() => setPractice(true)} />;
 }
 
@@ -442,13 +456,16 @@ function Play({
         {aside}
       </div>
 
-      <div className="rounded-stage bg-paper p-2 sm:p-4">
+      {/* The stage is a size container, so CSS gives the chart the same height the code below computes
+          (h = clamp(240, W / 2, 400)) before any script runs. The static page used to draw it at a guessed 640 px wide,
+          then grew it on a phone once measured, and the page under it jumped (CLS 0.13 at 390 px, Dec 1 2026). */}
+      <div className="rounded-stage bg-paper p-2 [container-type:inline-size] sm:p-4">
         <svg
           ref={svgRef}
           viewBox={`0 0 ${W} ${h}`}
           role="group"
           aria-label={`${r.name}, ${r.unit}, ${periodText(r.labels[from])} to ${periodText(r.labels[K - 1])}. The last ${H} months are hidden: draw them.`}
-          className="block h-auto w-full select-none overflow-visible [&_text]:fill-ink-muted [&_text]:font-mono [&_text]:text-xs"
+          className="block h-[clamp(240px,50cqi,400px)] w-full select-none overflow-visible [&_text]:fill-ink-muted [&_text]:font-mono [&_text]:text-xs"
         >
           {ticks.map((v) => (
             <g key={v}>

@@ -1,7 +1,7 @@
 // Accessibility and layout QA for the static export: every route at 375, 768, 1024 and 1440 px in
 // light and dark, then a layout pass at the common device widths (360 Android, 390 iPhone, 430 large
 // iPhone, 834 iPad, 1280 laptop, 1920 desktop), then every built page, not only the routes, at 320 px,
-// the smallest phone in use. Fails on axe violations (WCAG 2.1 AA plus best practice), sideways
+// the smallest phone in use. Fails on axe violations (WCAG 2.2 AA plus best practice), sideways
 // scrolling, anything drawn past the screen's edge, tap targets under 24 px, and at 320 px also a
 // fixed layer past the screen's edge or a text field under 16 px (iOS Safari zooms into one when it
 // gets focus).   npm run build && npm run qa
@@ -70,7 +70,7 @@ try {
         await page.go(srv.url + path, 1400);
         await page.eval(AXE + ";true");
         const r = await page.eval<Layout & { v: string[] }>(`(async () => {
-          const a = await axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa", "best-practice"] } });
+          const a = await axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] } });
           return { v: a.violations.map((v) => v.id + " (" + v.impact + "): " + v.nodes.slice(0, 2).map((n) => n.target.join(" ")).join(" | ")), ...${LAYOUT} };
         })()`);
         checks++;

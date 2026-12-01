@@ -146,11 +146,14 @@ export function SiteHeader({ mode }: { mode: "landing" | "study" | "play" }) {
               type="button"
               onClick={() => openMenu(true)}
               className="flex h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 text-sm text-ink-muted transition-colors hover:bg-sand hover:text-ink xl:border xl:border-line xl:pr-2"
-              aria-label="Jump to: search topics, drills, solvers, decisions and games"
+              // The name is the button's own words plus a hidden description, not an aria-label, so it always contains
+              // what the button shows and "click Jump to" works by voice (WCAG 2.5.3, axe label-content-name-mismatch).
             >
-              <Search className="size-[18px]" />
+              <Search className="size-[18px]" aria-hidden />
               <span className="hidden xl:inline">Jump to</span>
-              <kbd className="hidden rounded-md border border-line bg-sand px-1.5 py-0.5 font-mono text-xs text-ink-muted xl:inline">
+              <span className="sr-only xl:hidden">Jump to</span>
+              <span className="sr-only">: search topics, drills, solvers, decisions and games</span>
+              <kbd aria-hidden="true" className="hidden rounded-md border border-line bg-sand px-1.5 py-0.5 font-mono text-xs text-ink-muted xl:inline">
                 ⌘K
               </kbd>
             </button>

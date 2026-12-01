@@ -2,7 +2,7 @@
 
 Monte (https://monte.markets) is a free statistics learning site: lessons, drills, solvers, decision calculators, games and a daily chart. It is a static Next.js 16 export with no server at runtime; a visitor's progress lives in their browser. `mcp/` is a separate remote MCP server (its own Vercel project) that imports code from `lib/`.
 
-Updated November 22, 2026.
+Updated December 1, 2026.
 
 ## Read first
 
@@ -39,7 +39,7 @@ npm run check            # all of the above, then contrast, qa and smoke on the 
 cd mcp && npm test       # the MCP server: builds it and calls every tool
 ```
 
-`qa`, `smoke` and `shots` drive Chromium against `out/`; set `CHROME_PATH` if Chrome is not in its usual place. CI (`.github/workflows/ci.yml`) runs all of the above but `qa` on every pull request and push to main. CodeQL, dependency review and OpenSSF Scorecard (`codeql.yml`, `dependency-review.yml`, `scorecard.yml`) run once the repository is public.
+`qa`, `smoke` and `shots` drive Chromium against `out/`; set `CHROME_PATH` if Chrome is not in its usual place. CI (`.github/workflows/ci.yml`) runs all of the above on every pull request and push to main, with `qa` and Lighthouse (`lighthouserc.json`) as jobs of their own beside the main check. CodeQL, dependency review and OpenSSF Scorecard (`codeql.yml`, `dependency-review.yml`, `scorecard.yml`) run once the repository is public.
 
 ## Conventions the code does not show
 

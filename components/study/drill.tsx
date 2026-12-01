@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { track } from "@vercel/analytics";
 import Link from "next/link";
 import { Check, Star, X } from "lucide-react";
@@ -86,18 +86,34 @@ function Meter({ k, v, bar, c }: { k: string; v: string; bar?: number; c?: strin
   );
 }
 
+const noop = () => () => {};
+/** The address's query: empty in the static page and while hydrating, the real one after. */
+const useSearch = () => React.useSyncExternalStore(noop, () => window.location.search, () => "");
+
 /** Practice > Drill: sets with fresh numbers (timed unless you turn the clock off), the mock test, Due today and Monte Daily. */
 export function Drill() {
   const p = useStudyProgress();
   const site = useProgress();
   const router = useRouter();
-  const params = useSearchParams();
   const [mix, setMix] = React.useState<Set<TopicId>>(() => new Set(TOPIC_IDS));
-  // Links like /practice/drill/?go=mock start a set as the page opens; see `fromLink`.
-  const [link] = React.useState(() => fromLink(params));
-  const [run, setRun] = React.useState<Run | null>(link?.run ?? null);
+  const [run, setRun] = React.useState<Run | null>(null);
   const [result, setResult] = React.useState<Result | null>(null);
-  const [msg, setMsg] = React.useState(link?.msg ?? "");
+  const [msg, setMsg] = React.useState("");
+  // Links like /practice/drill/?go=mock start a set as the page opens (see `fromLink`). The address is read as the
+  // browser's own state once the page has hydrated, not during the static render, so the static page carries the drill
+  // itself instead of a loader: its largest paint went from 4.4 s to the first frame on a throttled phone (Dec 1 2026).
+  const search = useSearch();
+  const [link, setLink] = React.useState<ReturnType<typeof fromLink>>(null);
+  const [readSearch, setReadSearch] = React.useState("");
+  if (search !== readSearch) {
+    setReadSearch(search);
+    const l = fromLink(new URLSearchParams(search));
+    if (l) {
+      setLink(l);
+      if (l.run) setRun(l.run);
+      if (l.msg) setMsg(l.msg);
+    }
+  }
   const [value, setValue] = React.useState("");
   const [now, setNow] = React.useState(() => Date.now());
   const inRef = React.useRef<HTMLInputElement>(null);

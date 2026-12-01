@@ -2,6 +2,19 @@
 
 What changed on [monte.markets](https://monte.markets), newest first. Only changes a visitor would notice, plus the tooling a contributor needs to know about.
 
+## 2026-12-01: Story, Brand, and checks that gate
+
+**Changed**
+- [Why statistics](https://monte.markets/story/): each story's idea is its own line under the title, with no box around it. Where you already use it sits on sand in rows instead of a black band of cards.
+- [Brand](https://monte.markets/brand/): type, voice and the ready-to-copy descriptions sit in rows, not cards; the headline breaks between its two sentences.
+
+**Fixed**
+- [The daily chart](https://monte.markets/daily/) no longer pushes the page down on a phone as it appears.
+- [The drill](https://monte.markets/practice/drill/) is on the page from the first frame instead of after a loader.
+
+**Tooling**
+- CI runs the accessibility and layout pass (`npm run qa`) and Lighthouse on every pull request and push. axe checks WCAG 2.2 AA. Lighthouse holds twelve key pages to 100 for accessibility and SEO, 95 for best practices, no layout shift and a largest paint under 3 s, measured with real throttling.
+
 ## 2026-12-01: How it's built, redrawn
 
 **Changed**

@@ -84,7 +84,7 @@ npm run typecheck  # TypeScript, the site and the MCP server
 npm run lint       # ESLint
 npm run check      # all of the above, then contrast, qa and smoke on the built site: run before every deploy
 npm run contrast   # every color pair in four modes (light, dark, both high contrast): WCAG fails it, APCA printed beside it
-npm run qa         # every route at 375, 768, 1024 and 1440 px in light and dark (axe), then at 360, 390, 430, 834, 1280 and 1920, then every built page at 320: sideways scroll, anything past the edge, tap targets, and at 320 also fixed layers past the edge and text fields under 16 px
+npm run qa         # every route at 375, 768, 1024 and 1440 px in light and dark (axe, WCAG 2.2 AA plus best practice), then at 360, 390, 430, 834, 1280 and 1920, then every built page at 320: sideways scroll, anything past the edge, tap targets, and at 320 also fixed layers past the edge and text fields under 16 px
 npm run smoke      # behavior: hero board, reduced motion, analytics, share links, favicon
 npm run shots      # full-page screenshots of every route into screenshots/review/ for design review
 npm run scale-check # every type size, corner, page width and reading width comes from the scale (DESIGN.md)
@@ -92,6 +92,7 @@ npm run tokens     # app/tokens.css and lib/tokens.ts from tokens/monte.tokens.j
 npm run api        # open data, llms.txt, llms-full.txt and the Markdown twins (prebuild runs it too); commit what it writes
 npm run brand      # app icons, share cards and the brand kit in public/brand/ (kit.zip, kit.json), all from one source
 npm run brand:check # redraw all of the above in memory and fail on any file that differs (CI runs it)
+npx @lhci/cli autorun # Lighthouse on twelve key pages, three runs each, with real throttling (lighthouserc.json; CI runs it)
 npm run brand:live # check the live site's icons, share cards and kit files against its kit.json
 python scripts/make-audio.py    # topic narration in public/audio/ (Kokoro-82M; setup in the script's header)
 ```
