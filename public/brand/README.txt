@@ -1,5 +1,5 @@
 MONTE BRAND KIT
-https://monte.markets/brand/   version 2026-11-30.0c70654
+https://monte.markets/brand/   version 2026-12-01.c74c546
 
 Monte is a free site for learning statistics by doing: lessons that start with a question, drills with fresh numbers, solvers that show every step, and one real chart a day.
 

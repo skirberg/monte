@@ -10,6 +10,7 @@
     "com.skirberg.brand-kit": {
       "name": "Monte",
       "slug": "monte",
+      "appearance": { "dark": "reversed" },
       "mark": "components/brand/kit/mark.svg",
       "icon": { "markSize": 0.83375, "offset": [0, -15.217391304347826] },
       "favicon": { "radius": 0.21875, "markSize": 0.888125, "offset": [0, -14.285714285714286] },

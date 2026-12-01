@@ -1,12 +1,15 @@
 {
-  "generator": "brand-kit 1.0.6",
+  "generator": "brand-kit 1.0.7",
   "brand": "Monte",
   "files": {
     "app/icon.svg": "e969690086b04f2f6cdec82d5d39572e4380fc72c3123901c91a707c775d9ad7",
     "public/apple-touch-icon.png": "4e7896a1311840d67b7e721f624992030dba905f54f3daa18b11273eb46a6d23",
     "public/brand/kit/apple/monte-background.svg": "744f597316bab02d062859309e5d8ba3f8a6c47608fdc3fbba60add65b45257d",
+    "public/brand/kit/apple/monte-dark.png": "70bc0cc0426496130a2b721525af8c2f9ebb54ead8a1fc2f8db9f03927dd50ae",
     "public/brand/kit/apple/monte-foreground.svg": "a499ad226c7a12501ac9a25a7b46606980804255ea51f88db902ebeead1a4a82",
     "public/brand/kit/apple/monte-tinted.png": "6822dd1cf0b9dfbbad3d4224308117620b85acb358c6526a4ebb4e20ef660dfc",
+    "public/brand/kit/apple/monte.icon/Assets/curve.svg": "a499ad226c7a12501ac9a25a7b46606980804255ea51f88db902ebeead1a4a82",
+    "public/brand/kit/apple/monte.icon/icon.json": "bfe5438533c1348a999a342d3a5b6fe3165bbc8b65dad507c4386111d06b935c",
     "public/brand/kit/icon/monte-avatar-400.png": "2ad8811ff64833c7065484a072c0916eff2d9057f88ec65b17fe9e3c8a15c52a",
     "public/brand/kit/icon/monte-icon-default.png": "caf35c50d4f51f46b9ba17c0767788b9b79951b4dc29f1664483d36cfac9b76c",
     "public/brand/kit/icon/monte-icon-default.svg": "8c26495c73041fa997f4974d1924c22a9577e9e9c9e8e8f50e6b85c7b8c5b1ec",
