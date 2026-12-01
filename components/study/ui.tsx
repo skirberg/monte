@@ -24,7 +24,7 @@ export const chip =
 export const linkBtn = "inline-flex min-h-8 items-center gap-1.5 text-sm text-ink underline-offset-4 underline decoration-line-strong hover:decoration-ink";
 
 /** A row of sibling pages that looks like a segmented control. Links, so each view is a real URL. */
-export function SegNav({ label, items, current }: { label: string; items: { href: string; label: string }[]; current: string }) {
+export function SegNav({ label, items, current, dense }: { label: string; items: { href: string; label: string }[]; current: string; dense?: boolean }) {
   return (
     <nav aria-label={label} className="max-w-full">
       <FadeRow className="flex gap-0.5 overflow-x-auto overscroll-x-contain rounded-full bg-sand p-[3px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -33,7 +33,12 @@ export function SegNav({ label, items, current }: { label: string; items: { href
             <Link
               href={it.href}
               aria-current={it.href === current ? "page" : undefined}
-              className="flex min-h-11 items-center whitespace-nowrap rounded-full px-3 text-base text-ink-muted transition-colors hover:text-ink sm:px-4 sm:text-base aria-[current=page]:bg-paper aria-[current=page]:text-ink aria-[current=page]:shadow-[0_1px_2px_color-mix(in_oklch,var(--ink)_18%,transparent),0_0_0_1px_var(--line)]"
+              className={cn(
+                "flex min-h-11 items-center whitespace-nowrap rounded-full px-3 text-base text-ink-muted transition-colors hover:text-ink",
+                // Dense keeps a long row (Solve's eleven) on one line on a desktop instead of cutting the first tab.
+                !dense && "sm:px-4",
+                "aria-[current=page]:bg-paper aria-[current=page]:text-ink aria-[current=page]:shadow-[0_1px_2px_color-mix(in_oklch,var(--ink)_18%,transparent),0_0_0_1px_var(--line)]",
+              )}
             >
               {it.label}
             </Link>

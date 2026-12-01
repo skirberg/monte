@@ -2,6 +2,20 @@
 
 What changed on [monte.markets](https://monte.markets), newest first. Only changes a visitor would notice, plus the tooling a contributor needs to know about.
 
+## 2026-12-01: one frame per kind of page
+
+**Changed**
+- [Solve](https://monte.markets/solve/normal/) switches solvers from the same row of tabs as Learn and Practice, at the top of the page. All eleven fit on one line on a desktop.
+- A [decision](https://monte.markets/decide/abtest/)'s title starts at the page's left edge, under "← Decide · A/B test", the way a [game](https://monte.markets/play/monty-hall/)'s does.
+- Start studying in the header is the same text link on every page.
+- [Study](https://monte.markets/study/) shows your fourteen topics beside the first ten minutes on a wide screen.
+- A solver's answers line up at the right end of each row, and its buttons are the smaller size used inside tools.
+- The daily chart names its data source in words beside the mark.
+
+**Fixed**
+- Learn no longer shows "Pick up where you left off" for the same topic its path already marks Up next.
+- The drill and quick math cards are flat, like every other static card.
+
 ## 2026-11-22: every page fits a 320 px phone
 
 **Fixed**

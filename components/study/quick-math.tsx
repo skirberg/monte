@@ -20,7 +20,7 @@ const ask = (pool: Trick[], lv: Level): Q => {
   return { ...t.g(lv), t };
 };
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-const card = "grid gap-5 rounded-card border border-line bg-paper p-5 shadow-[0_1px_0_var(--line),0_12px_32px_-24px_color-mix(in_oklch,var(--ink)_30%,transparent)] md:p-7";
+const card = "grid gap-5 rounded-card border border-line bg-paper p-5 md:p-7";
 
 /** Practice > Quick math: the mental-math tricks, a learn mode with hints and timed sprints. */
 export function QuickMath() {

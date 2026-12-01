@@ -29,7 +29,8 @@ export function TopicIndex() {
 
   return (
     <div className="grid gap-6 pb-8">
-      {lastTopic && !query && (
+      {/* Only when it is somewhere else: the path already lights the next topic with its own Start. */}
+      {lastTopic && lastTopic.id !== nextId && !query && (
         <Link href={study.topic(lastTopic.id)} className="group flex items-center justify-between gap-4 rounded-card bg-sand p-5 transition-colors hover:bg-sand-2">
           <span className="grid gap-1">
             <span className={eyebrow}>Pick up where you left off</span>

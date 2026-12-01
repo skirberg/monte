@@ -41,44 +41,40 @@ export function ToolPage({ id, children }: { id: string; children: ReactNode }) 
       />
       <SiteHeader mode="landing" />
       <main id="main" tabIndex={-1} className="mx-auto w-full max-w-page px-gutter pb-section outline-none">
-        <header className="grid gap-2 pb-block pt-block md:grid-cols-12 md:gap-x-gutter">
-          <nav aria-label="Breadcrumb" className="text-sm md:col-span-3 md:pt-3">
-            <ol className="flex flex-wrap items-center gap-x-1.5 text-ink-muted md:flex-col md:items-start md:gap-y-1">
-              <li>
-                <Link href="/decide/" className="inline-flex min-h-11 items-center underline-offset-4 hover:text-ink hover:underline md:-my-3">
-                  Decide
-                </Link>
-                <span aria-hidden="true" className="ml-1.5 md:hidden">
-                  /
-                </span>
-              </li>
-              <li className="font-medium text-ink">
-                {t.kicker}
-              </li>
-            </ol>
-          </nav>
-          <div className="space-y-3 md:col-span-9">
-            <div className="group flex items-center gap-4 sm:gap-5">
-              {/* The decision's mark plays its move once as the page opens, and again on hover. */}
-              <span className="grid size-16 shrink-0 place-items-center rounded-inner bg-sand p-2 sm:size-20 sm:p-2.5">
-                <ViewTransition name={`tool-${t.id}`} share="auto" default="none">
-                  <ToolMark id={t.id} className="ga-play w-full" />
-                </ViewTransition>
-              </span>
-              <h1
-                className="rise font-display text-title font-semibold leading-none"
-                style={{ fontVariationSettings: "'wdth' 80" }}
-              >
-                {t.heading}
-              </h1>
-            </div>
-            <p className="rise max-w-measure text-base text-ink-muted sm:text-lg md:text-xl" style={{ animationDelay: "60ms" }}>
-              {t.lede}
-            </p>
+        {/* Same head as a game page (components/play/game-shell.tsx): the way back, then the mark beside the title, all on
+            the page's left edge. Before Dec 1 2026 the breadcrumb took three columns and pushed the title to the middle. */}
+        <nav aria-label="Breadcrumb" className="pt-block">
+          <ol className="flex items-center gap-1.5 text-sm font-medium text-ink-muted">
+            <li>
+              <Link href="/decide/" className="inline-flex min-h-11 items-center gap-1.5 hover:text-ink">
+                <ArrowLeft className="size-3.5" aria-hidden /> Decide
+              </Link>
+            </li>
+            <li aria-hidden="true">·</li>
+            <li aria-current="page">{t.kicker}</li>
+          </ol>
+        </nav>
+        <header className="mb-block mt-3 grid gap-3">
+          <div className="group flex max-w-4xl items-center gap-4 sm:gap-5">
+            {/* The decision's mark plays its move once as the page opens, and again on hover. */}
+            <span className="grid size-16 shrink-0 place-items-center rounded-inner bg-sand p-2 sm:size-20 sm:p-2.5">
+              <ViewTransition name={`tool-${t.id}`} share="auto" default="none">
+                <ToolMark id={t.id} className="ga-play w-full" />
+              </ViewTransition>
+            </span>
+            <h1
+              className="rise font-display text-title font-semibold leading-none"
+              style={{ fontVariationSettings: "'wdth' 80" }}
+            >
+              {t.heading}
+            </h1>
           </div>
+          <p className="rise max-w-measure text-base text-ink-muted sm:text-lg" style={{ animationDelay: "60ms" }}>
+            {t.lede}
+          </p>
         </header>
 
-        <section aria-labelledby="tool-h" className="border-t border-line pt-block">
+        <section aria-labelledby="tool-h">
           <h2 id="tool-h" className="sr-only">
             Try it with your own numbers
           </h2>

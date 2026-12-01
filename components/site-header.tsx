@@ -159,13 +159,9 @@ export function SiteHeader({ mode }: { mode: "landing" | "study" | "play" }) {
             {!study && (
               <a
                 href={studyHref("#learn/topics/data")}
-                // One filled button a screen (DESIGN.md, Buttons): on the landing page that is the hero's, so this one is a text link there.
-                className={cn(
-                  "ml-1 hidden sm:flex md:hidden xl:flex",
-                  mode === "landing"
-                    ? "min-h-11 items-center gap-1.5 whitespace-nowrap px-2 text-sm font-medium text-ink underline-offset-4 hover:underline [&_svg]:shrink-0"
-                    : "btn btn-primary btn-sm",
-                )}
+                // One filled button a screen (DESIGN.md, Buttons), and that one belongs to the page, so the header's is
+                // always a text link: the same on Decide, Play and every other page (Dec 1 2026).
+                className="ml-1 hidden min-h-11 items-center gap-1.5 whitespace-nowrap px-2 text-sm font-medium text-ink underline-offset-4 hover:underline sm:flex md:hidden xl:flex [&_svg]:shrink-0"
               >
                 Start studying <ArrowRight className="size-4" />
               </a>

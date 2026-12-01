@@ -423,9 +423,11 @@ function Play({
       rel="noopener noreferrer"
       aria-label={`Data: ${r.source}, via Tickerz`}
       title={`${r.source}, via Tickerz`}
-      className="ml-auto grid size-11 place-items-center text-ink-muted transition-colors hover:text-ink"
+      // Named in words beside the mark (Dec 1 2026): the mark alone read as a stray glyph, not as where the data is from.
+      className="ml-auto inline-flex min-h-11 items-center gap-2 text-xs text-ink-muted transition-colors hover:text-ink"
     >
-      <TickerzMark className="h-6 w-auto" />
+      <span aria-hidden="true">{r.source}</span>
+      <TickerzMark className="h-5 w-auto" />
     </a>
   );
 

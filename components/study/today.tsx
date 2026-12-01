@@ -247,9 +247,44 @@ export function Today() {
   const rusty = rustyTopics(p, today);
   // Flashcards the memory model says are due by tonight (lib/study/memory.ts).
   const cardsDue = dueToday(p.mem, Date.parse(`${today}T12:00:00`));
+  const topicList = (
+    <ol className="overflow-hidden rounded-inner border border-line">
+      {TOPICS.map((t) => {
+        const d = statsFor(p, t.id), w = isWon(p, t.id), v = Math.round((d.best || 0) * 100);
+        return (
+          <li key={t.id} className="border-b border-line last:border-b-0">
+            {/* Before any practice the list is just the way in: no column of 0% bars. */}
+            <Link
+              href={study.topic(t.id)}
+              className={cn(
+                "grid min-h-11 items-center gap-3 px-3 py-2 text-base transition-colors hover:bg-sand",
+                fresh ? "grid-cols-[1.75rem_minmax(0,1fr)]" : "grid-cols-[1.75rem_minmax(0,1fr)_4rem_4.75rem]",
+              )}
+            >
+              <span className="font-mono text-xs tabular-nums text-ink-muted">{t.n}</span>
+              <span>{t.short}</span>
+              {!fresh && (
+                <>
+                  <span aria-hidden className="h-1.5 overflow-hidden rounded-full bg-sand-2">
+                    <i className="block h-full bg-clay" style={{ width: `${v}%` }} />
+                  </span>
+                  <span className={cn("text-right font-mono text-xs tabular-nums", w && !isRusty(p, t.id, today) ? "text-clay-ink" : "text-ink-muted")}>
+                    {w ? (isRusty(p, t.id, today) ? "Rusty" : "Mastered") : `${d.asked ? v : 0}%`}
+                  </span>
+                </>
+              )}
+            </Link>
+          </li>
+        );
+      })}
+    </ol>
+  );
   return (
-    <div className="grid gap-8 py-block">
-      <div className="max-w-[640px]">
+    // Two columns from lg (Dec 1 2026): the one job on the left, the fourteen topics open on the right, as on Practice.
+    // Before, a wide screen showed a 640 px column and an empty right half. Phones keep the topics in a fold.
+    <div className="grid gap-8 py-block lg:grid-cols-12 lg:gap-x-gutter">
+      <div className="grid content-start gap-8 lg:col-span-7">
+      <div>
         {newcomer ? (
           <div className="grid gap-4">
             {cardsDue > 0 && <CardsDue n={cardsDue} />}
@@ -288,38 +323,9 @@ export function Today() {
         {rusty.length > 0 && <KeepFresh rusty={rusty} />}
       </div>
 
-      <div className="grid max-w-[640px] gap-3">
-        <Fold title="Your topics" teaser={fresh ? undefined : `${won} of ${TOPICS.length} mastered`}>
-          <ol className="overflow-hidden rounded-inner border border-line">
-            {TOPICS.map((t) => {
-              const d = statsFor(p, t.id), w = isWon(p, t.id), v = Math.round((d.best || 0) * 100);
-              return (
-                <li key={t.id} className="border-b border-line last:border-b-0">
-                  {/* Before any practice the list is just the way in: no column of 0% bars. */}
-                  <Link
-                    href={study.topic(t.id)}
-                    className={cn(
-                      "grid min-h-11 items-center gap-3 px-3 py-2 text-base transition-colors hover:bg-sand",
-                      fresh ? "grid-cols-[1.75rem_minmax(0,1fr)]" : "grid-cols-[1.75rem_minmax(0,1fr)_4rem_4.75rem]",
-                    )}
-                  >
-                    <span className="font-mono text-xs tabular-nums text-ink-muted">{t.n}</span>
-                    <span>{t.short}</span>
-                    {!fresh && (
-                      <>
-                        <span aria-hidden className="h-1.5 overflow-hidden rounded-full bg-sand-2">
-                          <i className="block h-full bg-clay" style={{ width: `${v}%` }} />
-                        </span>
-                        <span className={cn("text-right font-mono text-xs tabular-nums", w && !isRusty(p, t.id, today) ? "text-clay-ink" : "text-ink-muted")}>
-                          {w ? (isRusty(p, t.id, today) ? "Rusty" : "Mastered") : `${d.asked ? v : 0}%`}
-                        </span>
-                      </>
-                    )}
-                  </Link>
-                </li>
-              );
-            })}
-          </ol>
+      <div className="grid gap-3">
+        <Fold title="Your topics" className="lg:hidden" teaser={fresh ? undefined : `${won} of ${TOPICS.length} mastered`}>
+          {topicList}
         </Fold>
         <Fold title="Tools">
           <ul className="overflow-hidden rounded-inner border border-line">
@@ -334,6 +340,14 @@ export function Today() {
           </ul>
         </Fold>
       </div>
+      </div>
+      <aside aria-labelledby="yt-t" className="hidden content-start gap-3 lg:col-span-5 lg:grid">
+        <h2 id="yt-t" className="flex items-baseline justify-between gap-3 font-display text-xl font-semibold">
+          Your topics
+          {!fresh && <span className="font-sans text-sm font-normal text-ink-muted">{won} of {TOPICS.length} mastered</span>}
+        </h2>
+        {topicList}
+      </aside>
     </div>
   );
 }

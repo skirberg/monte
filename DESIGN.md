@@ -1,6 +1,6 @@
 # Monte: design source of truth
 
-Updated November 22, 2026 (search words lead; the system under the look; no claim the code is open while it is private). Sections carry the date they were decided; the newest decision wins.
+Updated December 1, 2026 (one frame per kind of page; search words lead; the system under the look; no claim the code is open while it is private). Sections carry the date they were decided; the newest decision wins.
 
 Statistics for everyone, one idea at a time: learn it, practice it, solve with it, decide with it, play with it. Monte is not for one class or one course. It began as a study app called Sigma Sandbox; /study is that app, rebuilt as typed React pages. Public copy never frames the site around an exam, a class or a school: say "mock test", not "final" or "closed-book exam".
 
@@ -120,6 +120,17 @@ Every page fits a 320 px screen, the smallest phone in use, with no sideways scr
 ### Measure (November 22, 2026)
 
 A line of reading runs about 70 characters: `max-w-measure` (50ch). A line set short on purpose, a lead beside a picture or an error page, is `max-w-measure-short` (44ch, about 61). In Geologica 1ch is about 1.4 average letters, so the old 62ch ran to 87 characters, and some blocks had no measure at all: a topic's quiz, How it's built's math, the Long run's data note and privacy ran to 85 to 92 on a 1440 screen. Eight hand-set reading widths (40 to 62ch) are now these two, and `npm run scale-check` fails on a hand-set one. Headlines keep their own short measures (16ch, 22ch). Bringhurst's rule: 45 to 75 characters, 66 the ideal.
+
+### One frame per kind of page (December 1, 2026)
+
+A pass over all 140 pages at 390 and 1440 found no broken page but four page frames that disagreed, which is what made the site feel put together from parts. Each kind of page now has one frame:
+
+- **A section with views** (Learn, Practice, Solve): the views as one segmented row (`SegNav` in `components/study/ui.tsx`) at the top, then the page. Solve had its own row of outlined chips under the title, with a line that ran into the side margins; it now uses the same row, set `dense` so its eleven solvers fit one line on a desktop.
+- **One thing to use** (a decision, a game): the way back with where you are (`← Decide · A/B test`, `← Play · 2 of 10`), then the mark beside the title, on the page's left edge. A decision's breadcrumb used to take three columns and push its title to the middle of the screen.
+- **The header's Start studying** is a text link on every page. It was a link on some pages and a filled pill on games, where it competed with the game's own button (one filled button a screen, Buttons).
+- **Two columns when the screen has room.** /study/ shows the fourteen topics open beside the first ten minutes from 1024 px, as Practice does, instead of a 640 px column and an empty right half; phones keep them in a fold.
+- **Answers end the row.** A solver's answers sit at the right end of their row on a desktop, as on a phone, unless the work is open; before, they floated mid-row beside an empty column.
+- **Static cards stay flat** (Shape): the drill and quick-math cards lost the shadow they had kept.
 
 ### Home wireframe (November 20, 2026)
 

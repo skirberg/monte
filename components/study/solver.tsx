@@ -111,16 +111,16 @@ function Panel({ solver: S, labelledBy }: { solver: Solver; labelledBy?: string 
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <button type="button" className={btn.ghost} data-sv={S.id} data-act="new" onClick={onNew}>
+        <button type="button" className={cn(btn.ghost, "btn-sm")} data-sv={S.id} data-act="new" onClick={onNew}>
           New problem
         </button>
-        <button type="button" className={btn.primary} data-sv={S.id} data-act="show" hidden={!!err || !practice} onClick={onShow}>
+        <button type="button" className={cn(btn.primary, "btn-sm")} data-sv={S.id} data-act="show" hidden={!!err || !practice} onClick={onShow}>
           Show answers
         </button>
-        <button type="button" className={btn.ghost} data-sv={S.id} data-act="work" hidden={!!err || practice} aria-pressed={work} onClick={() => setWork((w) => !w)}>
+        <button type="button" className={cn(btn.ghost, "btn-sm")} data-sv={S.id} data-act="work" hidden={!!err || practice} aria-pressed={work} onClick={() => setWork((w) => !w)}>
           {work ? "Hide the work" : "Show the work"}
         </button>
-        <button type="button" className={btn.ghost} data-sv={S.id} data-act="copy" hidden={!!err || practice} onClick={onCopy}>
+        <button type="button" className={cn(btn.ghost, "btn-sm")} data-sv={S.id} data-act="copy" hidden={!!err || practice} onClick={onCopy}>
           {copy === "ok" ? "Copied" : copy === "fail" ? "Copy failed" : "Copy work"}
         </button>
       </div>
@@ -199,11 +199,18 @@ const Num = ({ i }: { i: number }) => (
  */
 function Answer({ i, row: r, work }: { i: number; row: Row; work: boolean }) {
   return (
-    <li className="grid grid-cols-[1.75rem_minmax(0,1fr)] items-baseline gap-y-1 py-3 md:grid-cols-[2rem_minmax(0,1.2fr)_minmax(0,0.8fr)_minmax(0,1.4fr)] md:gap-x-4">
+    <li
+      className={cn(
+        "grid grid-cols-[1.75rem_minmax(0,1fr)] items-baseline gap-y-1 py-3 md:gap-x-4",
+        // With the work hidden there is no third column: the answer ends the row on the right, as on a phone, instead of
+        // floating in the middle beside an empty column (Dec 1 2026).
+        work ? "md:grid-cols-[2rem_minmax(0,1.2fr)_minmax(0,0.8fr)_minmax(0,1.4fr)]" : "md:grid-cols-[2rem_minmax(0,1fr)_minmax(0,1fr)]",
+      )}
+    >
       <Num i={i} />
       <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 gap-y-1 md:contents">
         <span className="min-w-0 flex-[1_1_9rem] text-sm text-ink-muted [overflow-wrap:anywhere]">{sym(r.q)}</span>
-        <span className="ml-auto min-w-0 max-w-full md:ml-0">
+        <span className={cn("ml-auto min-w-0 max-w-full", work ? "md:ml-0" : "md:justify-self-end md:text-right")}>
           <span
             className={cn(
               // One box per answer: a long answer wraps inside a single chip instead of breaking into a chip per line.

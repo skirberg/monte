@@ -8,8 +8,7 @@ import { solverById } from "@/lib/study/solvers";
 import { SOLVERS as NAV } from "@/lib/site-data";
 import { StudyShell } from "@/components/study/study-shell";
 import { SolverPanel } from "@/components/study/solver";
-import { SolveNav } from "@/components/study/solve-nav";
-import { PageHead } from "@/components/study/ui";
+import { PageHead, SegNav } from "@/components/study/ui";
 import { SafePart } from "@/components/safe-part";
 
 export const dynamicParams = false;
@@ -54,14 +53,15 @@ export default async function SolvePage({ params }: Props) {
           ],
         }}
       />
-      {/* The page's heading is the solver, in the words people search for; the tabs below switch solvers. */}
-      <div className="grid gap-2 pb-2 pt-8">
-        <PageHead title={q.heading} id="solver-h">
-          <p className="max-w-measure text-base text-ink-muted">{sym(s.sub)}</p>
-        </PageHead>
+      {/* Same frame as Learn and Practice (Dec 1 2026): the section's views as one segmented row on top, then the page.
+          The heading is the solver, in the words people search for. */}
+      <div className="py-5 print:hidden">
+        <SegNav dense label="Solvers" items={NAV.map((n) => ({ href: study.solve(n.id), label: n.name }))} current={study.solve(id)} />
       </div>
-      <SolveNav items={NAV.map((n) => ({ href: study.solve(n.id), label: n.name }))} current={study.solve(id)} />
-      <div className="max-w-content pb-8 pt-5">
+      <PageHead title={q.heading} id="solver-h">
+        <p className="max-w-measure text-base text-ink-muted">{sym(s.sub)}</p>
+      </PageHead>
+      <div className="max-w-content pb-8 pt-6">
         <SafePart name="solver">
           <SolverPanel id={id} labelledBy="solver-h" />
         </SafePart>

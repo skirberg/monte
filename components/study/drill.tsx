@@ -244,7 +244,7 @@ export function Drill() {
   const left = run ? Math.max(0, Math.round((run.end - now) / 1000)) : 0;
   const q = run?.qs[run.i];
   const done = run ? run.correct + run.missed.length : 0;
-  const card = "grid gap-5 rounded-card border border-line bg-paper p-5 shadow-[0_1px_0_var(--line),0_12px_32px_-24px_color-mix(in_oklch,var(--ink)_30%,transparent)] md:p-7";
+  const card = "grid gap-5 rounded-card border border-line bg-paper p-5 md:p-7";
   // After mastering a topic (or missing Expert), Expert is the next step, unless it is already passed.
   const goExpert = result?.topic && (result.mastered || result.expert === false) && !result.expert && !isExpert(p, result.topic) ? result.topic : null;
   const resultMsg = result && result.answered === 0
