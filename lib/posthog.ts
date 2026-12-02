@@ -8,8 +8,8 @@
 import posthog from "posthog-js";
 import { MODE_KEY } from "@/lib/mode-script";
 
-/** The project's public key: it can only send events, never read them, so it belongs in the page. */
-const KEY = "phc_ujCd6ttfeBQdZot6rpAZPp4u2HtGX3rLHuLEthzhRzia";
+/** The Monte organization's project (us.posthog.com, project 783560). Its public key: it can only send events, never read them, so it belongs in the page. */
+const KEY = "phc_ArkcbgYM4DoMkyGSTGgxVXZVNhe7GEVafGRJFuwwfMWv";
 /** Sent through monte.markets itself (vercel.json rewrites /ingest to PostHog), so blockers that drop analytics hosts keep it. */
 const HOST = "/ingest";
 export const CONSENT_KEY = "monte-consent";
