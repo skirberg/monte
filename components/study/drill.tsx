@@ -14,7 +14,7 @@ import { study } from "@/lib/study/routes";
 import { EXPERT, getStudyProgress, reviewTopics, hasAnyProgress, isExpert, isWon, mastersTopic, passesExpert, recall, recordSet, setScore, settleDue, statsFor, store, updateStudyProgress, useStudyProgress, wonCount } from "@/lib/study/progress";
 import { awardBadge, awardXp } from "@/lib/study/events";
 import { liveStreak, useProgress } from "@/lib/progress";
-import { useStoredString } from "@/lib/hooks";
+import { useStoredString, useSearch } from "@/lib/hooks";
 import { burstFrom, callout, celebrate } from "@/lib/fun";
 import { Fold, blockTitle, btn, chip, eyebrow, input, linkBtn } from "@/components/study/ui";
 import { sym } from "@/lib/study/symbols";
@@ -85,10 +85,6 @@ function Meter({ k, v, bar, c }: { k: string; v: string; bar?: number; c?: strin
     </div>
   );
 }
-
-const noop = () => () => {};
-/** The address's query: empty in the static page and while hydrating, the real one after. */
-const useSearch = () => React.useSyncExternalStore(noop, () => window.location.search, () => "");
 
 /** Practice > Drill: sets with fresh numbers (timed unless you turn the clock off), the mock test, Due today and Monte Daily. */
 export function Drill() {

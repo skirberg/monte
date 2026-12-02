@@ -93,6 +93,8 @@ npm run api        # open data, llms.txt, llms-full.txt and the Markdown twins (
 npm run brand      # app icons, share cards and the brand kit in public/brand/ (kit.zip, kit.json), all from one source
 npm run brand:check # redraw all of the above in memory and fail on any file that differs (CI runs it)
 npx @lhci/cli autorun # Lighthouse on twelve key pages, three runs each, with real throttling (lighthouserc.json; CI runs it)
+npm run e2e        # Playwright: click-throughs (e2e/flows.spec.ts) and screenshots of every kind of page (e2e/visual.spec.ts), at 390 and 1440; CHROME_PATH works here too
+npm run e2e:update # redraw the screenshot baselines in the official Playwright image (needs Docker), after a change you meant to make
 npm run brand:live # check the live site's icons, share cards and kit files against its kit.json
 python scripts/make-audio.py    # topic narration in public/audio/ (Kokoro-82M; setup in the script's header)
 ```

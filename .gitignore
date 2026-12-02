@@ -54,3 +54,7 @@ next-env.d.ts
 /screenshots/
 /deploy/
 .lighthouseci/
+
+# Playwright
+/test-results/
+/playwright-report/

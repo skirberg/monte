@@ -2,6 +2,9 @@
 # a major version gets its own pull request, so a breaking change is never hidden in a batch. CI runs on each one.
 # Two majors are skipped on purpose: TypeScript until typescript-eslint supports the new major (its peer range stops
 # at 6), and @types/node, which follows the Node version the site and the MCP server run on (24), not the newest.
+# @playwright/test is not updated here at all: it moves together with the Playwright image the e2e job runs in
+# (.github/workflows/ci.yml, pinned by digest) and the screenshot baselines drawn in it (npm run e2e:update), in one
+# change by hand. Dependabot does not update an image named in a workflow, so it would bump the library alone.
 # Cooldown: a version update is only offered once the release is 7 days old (GitHub's default is 3 days), so a bad or
 # hijacked release has time to be pulled first. It applies to version updates only, never to security updates.
 version: 2
@@ -20,6 +23,7 @@ updates:
         update-types: [version-update:semver-major]
       - dependency-name: "@types/node"
         update-types: [version-update:semver-major]
+      - dependency-name: "@playwright/test"
 
   - package-ecosystem: npm
     directory: /mcp

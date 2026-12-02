@@ -11,7 +11,7 @@ import { extname, join, normalize } from "node:path";
 export const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const TYPES: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".txt": "text/plain", ".md": "text/markdown; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json", ".xml": "application/xml" };
 
-export async function serve(dir = join(process.cwd(), "out")) {
+export async function serve(dir = join(process.cwd(), "out"), port = 0) {
   const server = createServer(async (req, res) => {
     const clean = normalize(decodeURIComponent((req.url ?? "/").split("?")[0])).replace(/^(\.\.[/\\])+/, "");
     const file = join(dir, clean.endsWith("/") ? `${clean}index.html` : clean);
@@ -25,7 +25,7 @@ export async function serve(dir = join(process.cwd(), "out")) {
     res.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream" });
     res.end(await readFile(file));
   });
-  await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
+  await new Promise<void>((r) => server.listen(port, "127.0.0.1", r));
   return { url: `http://127.0.0.1:${(server.address() as AddressInfo).port}`, close: () => server.close() };
 }
 

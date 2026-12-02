@@ -2,6 +2,15 @@
 
 What changed on [monte.markets](https://monte.markets), newest first. Only changes a visitor would notice, plus the tooling a contributor needs to know about.
 
+## 2026-12-02: tested the way people use it
+
+**Fixed**
+- Jump to finds a solver by its full name: "normal distribution calculator" now lands on the [Normal distribution calculator](https://monte.markets/solve/normal/).
+- [Flashcards](https://monte.markets/practice/cards/) show their frame as the page opens, instead of an empty page until the scripts load.
+
+**Tooling**
+- Playwright tests run on every pull request and push: fifteen click-throughs of what visitors do, and screenshots of eighteen pages at a phone and a desktop width compared against baselines. `npm run e2e` runs them; `npm run e2e:update` redraws the baselines in the same Playwright image CI uses.
+
 ## 2026-12-01: Story, Brand, and checks that gate
 
 **Changed**

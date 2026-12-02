@@ -164,7 +164,7 @@ function Yesterday({ r, res }: { r: Round & { n: number }; res?: DailyResult }) 
         <p className="text-sm text-ink-muted">Yesterday</p>
         <p className="font-medium leading-tight">{r.name}</p>
       </div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="h-9 w-20 shrink-0 overflow-visible sm:w-28" role="img" aria-label={`The real line: ${real}.${res ? ` Yours: ${mine}.` : ""}`}>
+      <svg viewBox={`0 0 ${W} ${H}`} data-volatile className="h-9 w-20 shrink-0 overflow-visible sm:w-28" role="img" aria-label={`The real line: ${real}.${res ? ` Yours: ${mine}.` : ""}`}>
         {res && <path d={pts(res.guess)} fill="none" stroke="var(--ink)" strokeWidth={1.75} strokeLinejoin="round" strokeLinecap="round" />}
         <path d={pts(r.actual)} fill="none" stroke="var(--clay)" strokeWidth={2.25} strokeLinejoin="round" strokeLinecap="round" />
       </svg>
@@ -464,6 +464,7 @@ function Play({
           ref={svgRef}
           viewBox={`0 0 ${W} ${h}`}
           role="group"
+          data-volatile
           aria-label={`${r.name}, ${r.unit}, ${periodText(r.labels[from])} to ${periodText(r.labels[K - 1])}. The last ${H} months are hidden: draw them.`}
           className="block h-[clamp(240px,50cqi,400px)] w-full select-none overflow-visible [&_text]:fill-ink-muted [&_text]:font-mono [&_text]:text-xs"
         >

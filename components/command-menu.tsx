@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { Command, CommandEmpty, CommandGroup, CommandItem, CommandList, CommandSeparator } from "@/components/ui/command";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { SOLVER_SEARCH } from "@/lib/seo";
 import { DECIDE_TOOLS, GAMES, SITE_NAV, SOLVERS, TOOLS, TOPICS, decideHref, playHref, studyHref, type SiteNavKey } from "@/lib/site-data";
 import { setMode, useMode } from "@/lib/mode";
 import { match } from "@/lib/command-match";
@@ -184,7 +185,7 @@ export function CommandMenu({ open, onOpenChange }: { open: boolean; onOpenChang
                 </CommandGroup>
                 <CommandGroup heading="Solve">
                   {SOLVERS.map((s) => (
-                    <CommandItem key={s.id} className={ROW} value={`solve solver ${s.name}`} onSelect={() => run(() => goStudy(`#solve/${s.id}`))}>
+                    <CommandItem key={s.id} className={ROW} value={`solve solver ${s.name} ${SOLVER_SEARCH[s.id]?.heading ?? ""}`} onSelect={() => run(() => goStudy(`#solve/${s.id}`))}>
                       <Calculator /> {s.name}
                     </CommandItem>
                   ))}

@@ -39,7 +39,7 @@ npm run check            # all of the above, then contrast, qa and smoke on the 
 cd mcp && npm test       # the MCP server: builds it and calls every tool
 ```
 
-`qa`, `smoke` and `shots` drive Chromium against `out/`; set `CHROME_PATH` if Chrome is not in its usual place. CI (`.github/workflows/ci.yml`) runs all of the above on every pull request and push to main, with `qa` and Lighthouse (`lighthouserc.json`) as jobs of their own beside the main check. CodeQL, dependency review and OpenSSF Scorecard (`codeql.yml`, `dependency-review.yml`, `scorecard.yml`) run once the repository is public.
+`qa`, `smoke` and `shots` drive Chromium against `out/`; set `CHROME_PATH` if Chrome is not in its usual place. CI (`.github/workflows/ci.yml`) runs all of the above on every pull request and push to main, with `qa`, Lighthouse (`lighthouserc.json`) and Playwright (`npm run e2e`, in the official Playwright image) as jobs of their own beside the main check. CodeQL, dependency review and OpenSSF Scorecard (`codeql.yml`, `dependency-review.yml`, `scorecard.yml`) run once the repository is public.
 
 ## Conventions the code does not show
 
@@ -87,5 +87,5 @@ cd mcp && npm test       # the MCP server: builds it and calls every tool
 ## Done means
 
 - Tests, `typecheck`, `lint`, `tokens:check`, `scale-check` and `brand:check` pass, and `npm run build` succeeds. A change to the logo, a colour token, the board, a share card's words or a game's mark needs `npm run brand` and its output committed.
-- A visual change has been looked at in the built site at a phone width (390) and a desktop width (1440), and `npm run qa` is clear.
+- A visual change has been looked at in the built site at a phone width (390) and a desktop width (1440), `npm run qa` is clear, and `npm run e2e` passes. A change to a page's look on purpose redraws its baselines with `npm run e2e:update` (Docker), and the new PNGs in `e2e/__screenshots__/` are committed with it.
 - `DESIGN.md`, `README.md` and `CHANGELOG.md` say what changed, in the same change.

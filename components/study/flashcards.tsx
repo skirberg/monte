@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { useSearchParams } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { TOPICS } from "@/lib/study/data";
 import { DECK, dealOrder, type Card } from "@/lib/study/cards";
@@ -12,7 +11,7 @@ import { getStudyProgress, rateCard, recall, updateStudyProgress, useStudyProgre
 import { awardBadge, awardXp } from "@/lib/study/events";
 import { Select } from "@/components/study/chart";
 import { PageHead, btn, lead } from "@/components/study/ui";
-import { useHydrated } from "@/lib/hooks";
+import { useHydrated, useSearch } from "@/lib/hooks";
 import { sym } from "@/lib/study/symbols";
 
 const boxOf = (c: Card) => getStudyProgress().cards?.[c.key] ?? 0;
@@ -38,9 +37,7 @@ function deal(kind: string, topic: string) {
 
 export function Flashcards() {
   const p = useStudyProgress();
-  // Today's "N cards due" link opens /practice/cards/?go=due.
-  const params = useSearchParams();
-  const [kind, setKind] = React.useState(() => (params.get("go") === "due" ? "due" : "terms"));
+  const [kind, setKind] = React.useState("terms");
   const [topic, setTopic] = React.useState("all");
   const [state, setState] = React.useState(() => {
     const d = deal(kind, "all");
@@ -51,6 +48,17 @@ export function Flashcards() {
     const d = deal(k, t);
     setState({ pool: d.pool, cur: d.queue[0] ?? null, queue: d.queue.slice(1), flipped: false });
   };
+  // Today's "N cards due" link opens /practice/cards/?go=due. The address is read once the page has hydrated, so the
+  // static page carries the cards' frame instead of nothing (Dec 2 2026); the first card is dealt then, as before.
+  const search = useSearch();
+  const [readSearch, setReadSearch] = React.useState("");
+  if (search !== readSearch) {
+    setReadSearch(search);
+    if (new URLSearchParams(search).get("go") === "due" && kind !== "due") {
+      setKind("due");
+      reshuffle("due", topic);
+    }
+  }
   const flip = () => (state.cur ? setState({ ...state, flipped: !state.flipped }) : reshuffle());
   const rate = (got: boolean) => {
     const c = state.cur;

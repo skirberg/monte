@@ -3,7 +3,8 @@
 # redrawn from its source and compared byte for byte), then the static build with its contrast and smoke
 # checks, then the MCP server's own test, which builds it and calls every tool. Two more jobs run beside it on their
 # own build: qa (axe at WCAG 2.2 AA on every route at four widths in both themes, and every page at 320 px) and
-# Lighthouse (accessibility and SEO at 100, best practices at 95, layout shift and the largest paint on budget).
+# Lighthouse (accessibility and SEO at 100, best practices at 95, layout shift and the largest paint on budget), and
+# e2e (Playwright: what a visitor clicks through, and screenshots of every kind of page against their baselines).
 name: CI
 
 on:
@@ -127,3 +128,35 @@ jobs:
         with:
           configPath: ./lighthouserc.json
           uploadArtifacts: true
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # The official Playwright image, pinned by digest: the screenshot baselines were drawn in it (npm run e2e:update),
+    # so a page that has not changed matches them pixel for pixel.
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the site
+        run: npm ci
+
+      - name: Build the static site
+        run: npm run build
+
+      - name: Click-throughs and screenshots
+        run: npx playwright test
+
+      - name: Keep the report and the screenshot diffs
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14

@@ -9,6 +9,14 @@ export function useHydrated() {
   return useSyncExternalStore(noop, () => true, () => false);
 }
 
+/**
+ * The address's query string: empty in the static page and while hydrating, the real one after. Reading ?go= this way
+ * instead of useSearchParams keeps a page in the static export; useSearchParams leaves only its Suspense fallback.
+ */
+export function useSearch() {
+  return useSyncExternalStore(noop, () => window.location.search, () => "");
+}
+
 /** Live media query, false on the server. */
 export function useMediaQuery(query: string) {
   return useSyncExternalStore(

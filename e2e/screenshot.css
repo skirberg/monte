@@ -1,0 +1,6 @@
+/* Applied only while a baseline screenshot is taken (playwright.config.ts). Hides what changes on its own: the hero
+   board's grains (random), the daily chart's lines (new data every morning) and the blinking caret. */
+canvas,
+[data-volatile] {
+  visibility: hidden !important;
+}
