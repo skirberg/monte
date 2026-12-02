@@ -3,34 +3,11 @@ import { pageMeta } from "@/lib/seo";
 import { Target } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { GameArt } from "@/components/play/game-art";
+import { GameCard } from "@/components/play/game-card";
 import { Motion, Reveal } from "@/components/landing/motion-bits";
 import { DAILIES, GAMES, GAME_GROUPS, playHref } from "@/lib/site-data";
 
 export const metadata: Metadata = pageMeta("/play/", "Statistics and probability games", "Free statistics and probability games: the Monty Hall problem, guess the correlation, a roulette simulator, a fake coin test, betting odds, A/B test peeking, the S&P 500, option pricing and election polls.");
-
-/** A game's card: its moving mark on sand, its name, and its one line from a tablet up. Opening the game carries the mark
- *  from the card into the game's header (a view transition, named as it starts: lib/view-transition-script.ts). */
-function GameCard({ href, slug, name, line }: { href: string; slug: string; name: string; line: string }) {
-  return (
-    <a
-      href={href}
-      className="group grid h-full grid-cols-[5.5rem_1fr] overflow-hidden rounded-card border border-line transition-colors hover:border-ink sm:grid-cols-1 sm:grid-rows-[auto_1fr] sm:rounded-stage"
-    >
-      <div className="grid place-items-center bg-sand p-3 transition-colors group-hover:bg-sand-2 sm:px-10 sm:py-7">
-        <span className="block w-full" data-vt-name={`game-${slug}`}>
-          <GameArt slug={slug} />
-        </span>
-      </div>
-      <div className="flex flex-col justify-center gap-1 p-4 sm:justify-start sm:gap-3 sm:p-6">
-        <h3 className="font-display text-xl font-semibold underline-offset-4 group-hover:underline sm:text-2xl" style={{ fontVariationSettings: "'wdth' 88" }}>
-          {name}
-        </h3>
-        <p className="hidden text-ink-muted sm:block">{line}</p>
-      </div>
-    </a>
-  );
-}
 
 export default function PlayHub() {
   return (
@@ -60,10 +37,12 @@ export default function PlayHub() {
                 Every day
               </h2>
             </div>
-            <ol className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-6">
+            {/* The two dailies lead as a wide pair; the groups of five fill one row each on a wide screen, so no row ends
+                on a gap (Dec 2 2026: 2, 5 and 5 cards in rows of three left a hole in every group). */}
+            <ol className="grid gap-3 sm:gap-4 lg:grid-cols-2 lg:gap-6">
               {DAILIES.map((g, i) => (
                 <Reveal as="li" key={g.slug} delay={i * 0.05}>
-                  <GameCard href={g.href} slug={g.slug} name={g.name} line={g.line} />
+                  <GameCard href={g.href} slug={g.slug} name={g.name} line={g.line} wide />
                 </Reveal>
               ))}
             </ol>
@@ -76,7 +55,7 @@ export default function PlayHub() {
                 </h2>
                 {grp.id === "money" && <p className="text-sm text-ink-muted">For learning, not advice.</p>}
               </div>
-              <ol className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-6">
+              <ol className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-6 xl:grid-cols-5 xl:gap-gutter">
                 {GAMES.filter((g) => g.group === grp.id).map((g, i) => (
                   <Reveal as="li" key={g.slug} delay={i * 0.05}>
                     <GameCard href={playHref(g.slug)} slug={g.slug} name={g.name} line={g.line} />

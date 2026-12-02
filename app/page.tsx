@@ -3,7 +3,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { HeroBoard } from "@/components/landing/hero-board";
 import { TheDraw } from "@/components/landing/the-draw";
-import { GameArt } from "@/components/play/game-art";
+import { GameCard } from "@/components/play/game-card";
 import { DrawIt } from "@/components/landing/draw-it";
 import { ShuffleGame } from "@/components/play/shuffle-game";
 import { TodayRow } from "@/components/landing/today-row";
@@ -129,17 +129,8 @@ export default function Home() {
           <ol className="grid grid-cols-4 gap-gutter">
             {GAMES.filter((g) => ["monty-hall", "election", "house-edge", "long-run"].includes(g.slug)).map((g, i) => (
               <Reveal as="li" key={g.slug} delay={i * 0.05}>
-                <a href={playHref(g.slug)} className="group flex h-full flex-col overflow-hidden rounded-card bg-sand transition-colors hover:bg-sand-2">
-                  <span className="block px-8 py-6">
-                    <span className="block" data-vt-name={`game-${g.slug}`}>
-                      <GameArt slug={g.slug} />
-                    </span>
-                  </span>
-                  <span className="flex items-center justify-between gap-2 p-5 font-display text-xl font-semibold">
-                    {g.name}
-                    <ArrowRight className="size-4 shrink-0 text-ink-muted transition-transform group-hover:translate-x-1 group-hover:text-ink" />
-                  </span>
-                </a>
+                {/* Play's own card (components/play/game-card.tsx), so a game looks the same wherever it is offered. */}
+                <GameCard href={playHref(g.slug)} slug={g.slug} name={g.name} />
               </Reveal>
             ))}
           </ol>

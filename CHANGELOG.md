@@ -2,6 +2,12 @@
 
 What changed on [monte.markets](https://monte.markets), newest first. Only changes a visitor would notice, plus the tooling a contributor needs to know about.
 
+## 2026-12-02: Home and Play
+
+**Changed**
+- [Play](https://monte.markets/play/) leads with the Shuffle and the daily chart side by side, and shows each group of five games in one row on a wide screen.
+- The games on the [home page](https://monte.markets/) use Play's own cards, without arrows.
+
 ## 2026-12-02: the rest of the pages
 
 **Changed**

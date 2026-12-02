@@ -143,6 +143,12 @@ A pass over all 140 pages at 390 and 1440 found no broken page but four page fra
 - **WCAG 2.2 found two things the 2.1 check had not.** The header's Jump to button had an aria-label that left out the visible ⌘K, so a voice user's "click Jump to ⌘K" matched nothing (2.5.3, label in name): its name is now its own words plus a hidden description, with no aria-label. And `content-visibility: auto`, tried on /brand/ to cut main-thread time, left sections unrendered for axe, which then misread their colours and tap targets; it was taken out, and /brand/'s blocking time stays a Lighthouse warning.
 - **The checks gate.** CI runs `npm run qa` and Lighthouse as jobs beside the main check; before, axe ran only by hand. axe runs WCAG 2.2 AA (`wcag21a` and `wcag22aa` added, which turns on the target-size rule). Lighthouse audits twelve pages three times each with real throttling: accessibility and SEO must be 100, best practices 95, layout shift under 0.1 and the largest paint under 3 s; performance under 85 and blocking time over 500 ms warn. Lighthouse's default simulated mode counts React's streamed reveal as waiting on every script and reported a largest paint of 3.2 to 4.4 s where Chrome measured 0.8 to 1 s on the same throttled phone, so it is not used.
 
+### Home and Play (December 2, 2026)
+
+- **One game card.** The home page drew its four games as sand tiles with an arrow; Play drew the same games as bordered cards with the drawing on sand. A game now looks the same wherever it is offered: `GameCard` (`components/play/game-card.tsx`), used by both, with no arrow (the whole card is the link). The home strip shows the name only; Play adds each game's one line.
+- **Play's rows have no holes.** Two dailies, then five and five games, in rows of three left an empty slot at the end of every group on a wide screen. The dailies lead as a wide pair, drawing beside the words (`wide`), and each group of five is one row from 1280 px (three per row below that, two on a tablet, a list on a phone, as before). Learned from NYT Games' hub, which leads with the day's games and lists the rest in one even row.
+- **Left as it is:** the home page's order (the board, today's two, the Shuffle, the fourteen topics, the daily chart, the story teaser, the games). Each section already does one job.
+
 ### The rest of the pages (December 2, 2026)
 
 A pass over every page not yet reworked (each Learn view, Practice, Tools, Sources, every game and decision, Privacy, the 404), at 390 and 1440. Most already shared their frame. What did not:
