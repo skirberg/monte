@@ -2,6 +2,16 @@
 
 What changed on [monte.markets](https://monte.markets), newest first. Only changes a visitor would notice, plus the tooling a contributor needs to know about.
 
+## 2026-12-02: everything counted
+
+**Added**
+- PostHog: every page view, click and scroll, heatmaps, errors, web vitals, session replay with typing hidden, and where each visit came from, linked across visits by one cookie.
+- A start event for every lesson, Shuffle, daily chart and flashcard round, so each has a funnel, plus search, theme, copies, backups, listening, videos, downloads, links out and opened sections.
+- In the EU, the UK and Switzerland a one-line choice before the cookie; anywhere, [Privacy](https://monte.markets/privacy/) turns it off.
+
+**Changed**
+- [Privacy](https://monte.markets/privacy/) and [How it's built](https://monte.markets/built/) say exactly what is counted, and list PostHog, Playwright and Lighthouse.
+
 ## 2026-12-02: Home and Play
 
 **Changed**

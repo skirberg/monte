@@ -13,6 +13,7 @@ import { useHydrated } from "@/lib/hooks";
 import { setMode, useMode } from "@/lib/mode";
 import { ProgressButton } from "@/components/progress";
 import { SafePart } from "@/components/safe-part";
+import { track } from "@/lib/analytics";
 
 function ThemeButton() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -20,7 +21,10 @@ function ThemeButton() {
   return (
     <button
       type="button"
-      onClick={() => setTheme(dark ? "light" : "dark")}
+      onClick={() => {
+        track("Theme switched", { to: dark ? "light" : "dark" });
+        setTheme(dark ? "light" : "dark");
+      }}
       className="grid size-11 place-items-center rounded-full text-ink-muted transition-colors hover:bg-sand hover:text-ink"
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
     >
@@ -69,10 +73,15 @@ export function SiteHeader({ mode }: { mode: "landing" | "study" | "play" }) {
     if (o) setMenu(true);
     setOpen(o);
   }, []);
+  const openFromButton = () => {
+    track("Search opened", { how: "button" });
+    openMenu(true);
+  };
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
       if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
+        track("Search opened", { how: "shortcut" });
         setMenu(true);
         setOpen((o) => !o);
       }
@@ -144,7 +153,7 @@ export function SiteHeader({ mode }: { mode: "landing" | "study" | "play" }) {
             </SafePart>
             <button
               type="button"
-              onClick={() => openMenu(true)}
+              onClick={openFromButton}
               className="flex h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 text-sm text-ink-muted transition-colors hover:bg-sand hover:text-ink xl:border xl:border-line xl:pr-2"
               // The name is the button's own words plus a hidden description, not an aria-label, so it always contains
               // what the button shows and "click Jump to" works by voice (WCAG 2.5.3, axe label-content-name-mismatch).

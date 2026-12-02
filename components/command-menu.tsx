@@ -9,6 +9,7 @@ import { cn } from "@/lib/cn";
 import { Command, CommandEmpty, CommandGroup, CommandItem, CommandList, CommandSeparator } from "@/components/ui/command";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { SOLVER_SEARCH } from "@/lib/seo";
+import { track } from "@/lib/analytics";
 import { DECIDE_TOOLS, GAMES, SITE_NAV, SOLVERS, TOOLS, TOPICS, decideHref, playHref, studyHref, type SiteNavKey } from "@/lib/site-data";
 import { setMode, useMode } from "@/lib/mode";
 import { match } from "@/lib/command-match";
@@ -81,6 +82,10 @@ export function CommandMenu({ open, onOpenChange }: { open: boolean; onOpenChang
   }
 
   const run = (fn: () => void) => {
+    // Which section the pick was in, and whether a search found it: never the words typed (README, "Deploy").
+    const picked = document.querySelector("[cmdk-item][data-selected=true]");
+    const group = picked?.closest("[cmdk-group]")?.querySelector("[cmdk-group-heading]")?.textContent ?? "";
+    track("Search went", { group, searched: searching });
     setOpen(false);
     fn();
   };

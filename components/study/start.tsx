@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { track } from "@vercel/analytics";
+import { track } from "@/lib/analytics";
 import { Check, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ASK, KINDS, gradeInterval, gradeNumber, hintFor, makeCases, pickNote, worked, type Case, type Graded, type Kind } from "@/lib/study/start";

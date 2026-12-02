@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { track } from "@vercel/analytics";
+import { track } from "@/lib/analytics";
 import { animate, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, CalendarDays, Check, Leaf, PartyPopper, RotateCcw, Share2, Snowflake, TrafficCone, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -95,10 +95,11 @@ function DailyChart({ day, onMore, titleAs }: { day: string; onMore: () => void;
         round={r}
         aside={<span className="ml-auto text-sm text-ink-muted tabular">No. {r.n}</span>}
         saved={saved?.guess}
+        onStart={() => track("Daily chart started", { n: r.n })}
         onResult={(res) => done({ n: r.n, ...res })}
         actions={(res) => (
           <>
-            <ShareButton focus={!revisit} text={() => shareText(r, { n: r.n, ...res }, streakOn(readDaily(), day), `${SITE_URL}/daily/`)} />
+            <ShareButton focus={!revisit} text={() => shareText(r, { n: r.n, ...res }, streakOn(readDaily(), day), `${SITE_URL}/daily/?utm_source=share&utm_medium=daily_chart`)} />
             <button type="button" className="btn btn-secondary btn-sm" onClick={onMore}>
               More charts
             </button>
@@ -295,6 +296,7 @@ function Play({
   aside,
   saved,
   onResult,
+  onStart,
   actions,
   note,
   titleAs,
@@ -303,6 +305,8 @@ function Play({
   aside: React.ReactNode;
   saved?: number[];
   onResult: (o: Outcome) => void;
+  /** The first stroke of a round: the daily counts it as a start (README, "Deploy"). */
+  onStart?: () => void;
   actions: (o: Outcome, again: () => void) => React.ReactNode;
   note?: React.ReactNode;
   titleAs: "h2" | "h3";
@@ -361,6 +365,7 @@ function Play({
 
   const down = (e: React.PointerEvent<SVGRectElement>) => {
     if (shown) return;
+    if (!started) onStart?.();
     e.currentTarget.setPointerCapture(e.pointerId);
     const p = toPoint(e);
     setGuess((g) => drawTo(g, anchorFor(g, p.i, last), p));
@@ -398,10 +403,12 @@ function Play({
     const here = guess[cursor] ?? anchorFor(guess, cursor, last).v;
     if (e.key === "ArrowUp" || e.key === "ArrowDown") {
       e.preventDefault();
+      if (!started) onStart?.();
       const v = clampV(here + (e.key === "ArrowUp" ? nudge : -nudge));
       setGuess((g) => drawTo(g, anchorFor(g, cursor, last), { i: cursor, v }));
     } else if (e.key === "ArrowRight") {
       e.preventDefault();
+      if (!started) onStart?.();
       const next = Math.min(H - 1, cursor + 1);
       setGuess((g) => (g[next] === null ? drawTo(g, anchorFor(g, next, last), { i: next, v: here }) : g));
       setCursor(next);

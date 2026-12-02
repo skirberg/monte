@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { track } from "@vercel/analytics";
+import { track } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import type { SolverId } from "@/lib/study/routes";
 import { SOLVERS, copyText, defaults, solverById, type Field, type Row, type Solver, type Table, type Values } from "@/lib/study/solvers";
@@ -53,6 +53,7 @@ function Panel({ solver: S, labelledBy }: { solver: Solver; labelledBy?: string 
     if ("err" in result) return;
     const txt = copyText(S, values, result);
     const done = (ok: boolean) => {
+      if (ok) track("Copied", { what: "solver work", solver: S.id });
       setCopy(ok ? "ok" : "fail");
       window.clearTimeout(timer.current);
       timer.current = window.setTimeout(() => setCopy("idle"), 1500);

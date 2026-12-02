@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { track } from "@vercel/analytics";
+import { track } from "@/lib/analytics";
 import { Printer } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { SHEET_SECTIONS as SECTIONS } from "@/lib/study/reference";

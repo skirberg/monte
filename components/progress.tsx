@@ -3,7 +3,7 @@
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { Flame, Snowflake, Trophy } from "lucide-react";
-import { track } from "@vercel/analytics";
+import { track } from "@/lib/analytics";
 import { BADGES, DAILY_GOAL, addXp, exportProgress, getProgress, importProgress, isProgressCode, keepStorage, levelOf, liveStreak, localDay, milestoneText, shiftDay, unlockBadge, useProgress, type ProgressEvent } from "@/lib/progress";
 import { confetti } from "@/lib/fun";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -273,6 +273,7 @@ function BackupCard() {
           onClick={async () => {
             try {
               await navigator.clipboard.writeText(exportProgress());
+              track("Backup copied");
               setMsg("Code copied. Paste it on your other device.");
             } catch {
               setMsg("Could not copy. Use Download instead.");
@@ -307,6 +308,7 @@ function BackupCard() {
           if (!isProgressCode(code)) return setMsg("That code didn't work. Copy it again from your other device.");
           if (!window.confirm("Add the pasted progress to this browser? Nothing here is lost: the best of both is kept.")) return;
           const ok = importProgress(code);
+          track("Backup restored", { ok });
           setMsg(ok ? "Restored. Reloading." : "That code didn't work. Copy it again from your other device.");
           if (ok) setTimeout(() => location.reload(), 600);
         }}

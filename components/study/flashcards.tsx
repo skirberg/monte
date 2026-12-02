@@ -13,6 +13,7 @@ import { Select } from "@/components/study/chart";
 import { PageHead, btn, lead } from "@/components/study/ui";
 import { useHydrated, useSearch } from "@/lib/hooks";
 import { sym } from "@/lib/study/symbols";
+import { track } from "@/lib/analytics";
 
 const boxOf = (c: Card) => getStudyProgress().cards?.[c.key] ?? 0;
 
@@ -60,9 +61,12 @@ export function Flashcards() {
     }
   }
   const flip = () => (state.cur ? setState({ ...state, flipped: !state.flipped }) : reshuffle());
+  // How many cards were rated this round: the first starts it (Cards started), the last ends it (Cards round done).
+  const rated = React.useRef(0);
   const rate = (got: boolean) => {
     const c = state.cur;
     if (!c || !state.flipped) return;
+    if (rated.current++ === 0) track("Cards started", { kind });
     const b = boxOf(c);
     // XP only when the card moves up a box, once a day per card: rating the same card again earns nothing.
     let xp = 0;
@@ -75,6 +79,10 @@ export function Flashcards() {
     const queue = state.queue.slice();
     if (!got) queue.splice(Math.min(3, queue.length), 0, c);
     setState({ ...state, cur: queue[0] ?? null, queue: queue.slice(1), flipped: false });
+    if (!queue.length) {
+      track("Cards round done", { kind, rated: rated.current });
+      rated.current = 0;
+    }
     cardRef.current?.focus();
   };
 

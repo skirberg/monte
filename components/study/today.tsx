@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { track } from "@vercel/analytics";
+import { track } from "@/lib/analytics";
 import Link from "next/link";
 import { ArrowRight, Check, RotateCw } from "lucide-react";
 import { cn } from "@/lib/cn";

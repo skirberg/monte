@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Check } from "lucide-react";
+import { track } from "@/lib/analytics";
 
 /** A colour value that copies itself when pressed (the /brand/ page). Says "Copied" for a moment, in a live region. */
 export function CopyValue({ value, label }: { value: string; label: string }) {
@@ -14,6 +15,7 @@ export function CopyValue({ value, label }: { value: string; label: string }) {
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(value);
+          track("Copied", { what: `colour ${label}`, page: location.pathname });
           setDone(true);
           setTimeout(() => setDone(false), 1400);
         } catch {}

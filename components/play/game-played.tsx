@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { track } from "@vercel/analytics";
+import { track } from "@/lib/analytics";
 
 /** Counts a game as played (Vercel custom event) on the visitor's first click or key press inside it, once per visit. */
 export function GamePlayed({ game, children }: { game: string; children: React.ReactNode }) {

@@ -12,6 +12,7 @@ import Link from "next/link";
 import { awardXp } from "@/lib/study/events";
 import { Html, btn, linkBtn } from "@/components/study/ui";
 import { useHydrated, useStoredString } from "@/lib/hooks";
+import { track } from "@/lib/analytics";
 
 /** Read it, practice it, master it: the three steps to own a topic. Checks fill in as you go. */
 export function TopicPath({ id }: { id: TopicId }) {
@@ -114,6 +115,7 @@ export function Listen({ id }: { id: TopicId }) {
       speak();
     };
     a.onerror = fallback;
+    track("Listen played", { topic: id });
     a.play().catch((e: unknown) => {
       if (!(e instanceof DOMException && e.name === "AbortError")) fallback();
     });
@@ -204,7 +206,15 @@ export function WatchHere({ url, title }: { url: string; title: string }) {
   if (!v) return null;
   return (
     <>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className={cn(linkBtn, "min-h-9")}>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => {
+          if (!open) track("Video opened", { video: v, page: location.pathname });
+          setOpen(!open);
+        }}
+        className={cn(linkBtn, "min-h-9")}
+      >
         <Play className="size-3.5 fill-current" aria-hidden /> {open ? "Close video" : "Watch here"}
       </button>
       {open && (

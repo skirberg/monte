@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { track } from "@vercel/analytics";
+import { track } from "@/lib/analytics";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, CalendarDays, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -88,7 +88,7 @@ function Daily({ day, titleAs, onMore }: { day: string; titleAs: "h2" | "h3"; on
       onDone={done}
       actions={(lifts) => (
         <>
-          <ShareButton event="Shuffle shared" focus={false} text={() => shareShuffle({ n: round.n, lifts, picks: [] }, streakOn(readStore(), day), `${SITE_URL}/shuffle/`)} />
+          <ShareButton event="Shuffle shared" focus={false} text={() => shareShuffle({ n: round.n, lifts, picks: [] }, streakOn(readStore(), day), `${SITE_URL}/shuffle/?utm_source=share&utm_medium=shuffle`)} />
           <button type="button" className="btn btn-secondary btn-sm" onClick={onMore}>
             Another round
           </button>
@@ -173,6 +173,8 @@ function Round({
   const up = (id: number) => phase === "deal" || all || picks.includes(id);
 
   const go = async () => {
+    // Pressing Shuffle starts a round; Shuffle finished closes it, so the two make the funnel.
+    track("Shuffle started", { n: r.n });
     setPhase("throw");
     table.current?.focus({ preventScroll: true });
     await sleep(reduce ? 0 : 300);

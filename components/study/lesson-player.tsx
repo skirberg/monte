@@ -10,6 +10,7 @@ import { study } from "@/lib/study/routes";
 import { updateStudyProgress } from "@/lib/study/progress";
 import { awardXp } from "@/lib/study/events";
 import { feelRight, feelWrong } from "@/lib/feel";
+import { track } from "@/lib/analytics";
 import { sym } from "@/lib/study/symbols";
 import { Fold, Html, btn } from "@/components/study/ui";
 
@@ -31,6 +32,12 @@ export function LessonPlayer({ topic, lesson, next, trap }: { topic: TopicId; le
   const scoreRef = React.useRef<HTMLParagraphElement>(null);
   const steps = lesson.steps, done = at >= steps.length;
   const score = lessonScore(lesson, picks);
+
+  // Every finished run, clean or not, so the funnel counts a miss as a finish (README, "Deploy").
+  React.useEffect(() => {
+    if (done) track("Lesson finished", { topic, lesson: lesson.slug, right: score.right, asked: score.asked, clean: score.clean });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [done]);
 
   // Saved after the summary is on the page, so a milestone toast finds its slot there.
   React.useEffect(() => {
@@ -104,6 +111,8 @@ export function LessonPlayer({ topic, lesson, next, trap }: { topic: TopicId; le
                     disabled={chosen !== null}
                     aria-pressed={pick === k}
                     onClick={() => {
+                      // The first answer of a run starts the lesson: opening the page is a view, not a start.
+                      if (Object.keys(picks).length === 0) track("Lesson started", { topic, lesson: lesson.slug });
                       setPicks((p) => ({ ...p, [i]: k }));
                       if (o.right) feelRight();
                       else feelWrong();

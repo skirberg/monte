@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { track } from "@vercel/analytics";
+import { track } from "@/lib/analytics";
 import Link from "next/link";
 import { Check, Star, X } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -520,6 +520,7 @@ function DailyShare({ d, correct, n }: { d: NonNullable<Result["daily"]>; correc
     if (navigator.share) return navigator.share({ text: d.share }).catch(() => {});
     try {
       await navigator.clipboard.writeText(d.share);
+      track("Copied", { what: "Monte Daily result", page: location.pathname });
       flash("Copied");
     } catch {
       flash("Copy failed");

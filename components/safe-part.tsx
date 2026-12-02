@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { track } from "@vercel/analytics";
+import { track } from "@/lib/analytics";
 
 /** `quiet`: on failure show nothing (for small parts in the header, where a card would break the layout). */
 type Props = { name: string; children: React.ReactNode; quiet?: boolean };

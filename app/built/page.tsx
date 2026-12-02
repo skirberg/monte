@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Accessibility, Activity, ArrowUpRight, Award, Braces, Brush, ChevronDown, Coins, Compass, Contrast, FileSpreadsheet, FileText, Flame, FlaskConical, Hand, Headphones, Image as ImageIcon, Keyboard, MessageSquareText, Monitor, Pause, Plug, Search, ShieldCheck, Smartphone, Sparkles, SquareCode, Type, Zap, type LucideIcon } from "lucide-react";
+import { Accessibility, Activity, ArrowUpRight, Award, Braces, Brush, ChartNoAxesColumn, ChevronDown, Cookie, Gauge, MousePointerClick, Coins, Compass, Contrast, FileSpreadsheet, FileText, Flame, FlaskConical, Hand, Headphones, Image as ImageIcon, Keyboard, MessageSquareText, Monitor, Pause, Plug, Search, ShieldCheck, Smartphone, Sparkles, SquareCode, Type, Zap, type LucideIcon } from "lucide-react";
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import { REPORT_TARGET, REPORT_URL, REPO_PUBLIC, REPO_URL, pageMeta } from "@/lib/seo";
@@ -64,7 +64,9 @@ const STACK: { name: string; tools: Tool[] }[] = [
       { name: "Node.js 24", role: "Scripts, builds", href: "https://nodejs.org", logo: "node" },
       { name: "Vitest", role: "Tests", href: "https://vitest.dev", logo: "vitest" },
       { name: "ESLint", role: "Lint", href: "https://eslint.org", logo: "eslint" },
-      { name: "axe-core", role: "Accessibility", href: "https://github.com/dequelabs/axe-core", Icon: Accessibility },
+      { name: "axe-core", role: "WCAG 2.2 checks", href: "https://github.com/dequelabs/axe-core", Icon: Accessibility },
+      { name: "Playwright", role: "Click-throughs, screenshots", href: "https://playwright.dev", Icon: MousePointerClick },
+      { name: "Lighthouse CI", role: "Speed budgets", href: "https://github.com/GoogleChrome/lighthouse-ci", Icon: Gauge },
       { name: "Chromium", role: "QA and smoke", href: "https://chromedevtools.github.io/devtools-protocol/", Icon: Monitor },
       { name: "Satori", role: "Share cards", href: "https://github.com/vercel/satori", Icon: ImageIcon },
       { name: "Kokoro", role: "Listen voice", href: "https://huggingface.co/hexgrad/Kokoro-82M", logo: "huggingface" },
@@ -73,7 +75,8 @@ const STACK: { name: string; tools: Tool[] }[] = [
   {
     name: "Hosting and automation",
     tools: [
-      { name: "Vercel", role: "Hosting, analytics", href: "https://vercel.com", logo: "vercel" },
+      { name: "Vercel", role: "Hosting, visit counts, speed", href: "https://vercel.com", logo: "vercel" },
+      { name: "PostHog", role: "Product analytics, replay", href: "https://posthog.com", Icon: ChartNoAxesColumn },
       { name: "GitHub Actions", role: "Checks, data, search", href: "https://github.com/features/actions", logo: "actions" },
       { name: "Dependabot", role: "Weekly updates", href: "https://docs.github.com/code-security/dependabot", logo: "dependabot" },
     ],
@@ -98,7 +101,10 @@ const CHECKS: { name: string; sub: string; Icon: LucideIcon }[] = [
   { name: "Unit tests", sub: "Every formula", Icon: FlaskConical },
   { name: "Types", sub: "Strict, no unused code", Icon: SquareCode },
   { name: "Lint", sub: "ESLint", Icon: Braces },
-  { name: "Accessibility", sub: "4 widths, 2 themes", Icon: Accessibility },
+  { name: "Accessibility", sub: "WCAG 2.2, 4 widths, 2 themes", Icon: Accessibility },
+  { name: "Click-throughs", sub: "15 flows, 2 widths", Icon: MousePointerClick },
+  { name: "Screenshots", sub: "18 pages, 2 widths", Icon: ImageIcon },
+  { name: "Speed", sub: "Lighthouse, 12 pages", Icon: Gauge },
   { name: "Contrast", sub: "WCAG AA", Icon: Contrast },
   { name: "Design scale", sub: "Nothing off-scale", Icon: Type },
   { name: "Voice", sub: "No stock phrases", Icon: MessageSquareText },
@@ -108,7 +114,7 @@ const CHECKS: { name: string; sub: string; Icon: LucideIcon }[] = [
 
 /** What runs without anyone pressing a button (.github/workflows and .github/dependabot.yml). */
 const AUTOMATION: { when: string; what: string }[] = [
-  { when: "Every pull request", what: "Every check above runs" },
+  { when: "Every push", what: "Every check above runs" },
   { when: "Every morning", what: "The daily chart's series refresh" },
   { when: "Every deploy", what: "Search engines get every page" },
   { when: "Every week", what: "Dependency updates arrive as one PR" },
@@ -132,7 +138,8 @@ const ACCESS: { label: string; Icon: LucideIcon }[] = [
   { label: "44 px tap targets", Icon: Hand },
   { label: "No zoom when you type", Icon: Smartphone },
   { label: "Stops for reduced motion", Icon: Pause },
-  { label: "No accounts, no cookies", Icon: ShieldCheck },
+  { label: "No accounts", Icon: ShieldCheck },
+  { label: "Cookie off with one tap", Icon: Cookie },
   { label: "Listen instead of read", Icon: Headphones },
 ];
 
@@ -412,7 +419,7 @@ export default function Built() {
                 ))}
               </Rows>
               <p className="mt-3 text-sm text-ink-muted">
-                All run in <code className="font-mono text-symbol">npm run check</code>, and on every pull request.
+                All run on every pull request and every push to main.
               </p>
             </div>
             <div className="lg:col-span-5">
@@ -449,7 +456,7 @@ export default function Built() {
               <Row key={label} icon={<Icon className="size-5 shrink-0 text-ink-muted" aria-hidden />} name={label} />
             ))}
           </Rows>
-          <p className="mt-3 text-sm text-ink-muted">Progress is stored in this browser only. Vercel Web Analytics counts visits and a few anonymous actions, and stores nothing on your device.</p>
+          <p className="mt-3 text-sm text-ink-muted">Progress is stored in this browser only. Vercel counts visits and load times with no cookie; PostHog records how the site is used, with one first-party cookie that is asked for first in the EU and the UK and can be turned off on the Privacy page.</p>
         </Part>
 
         <div className="border-t border-line">

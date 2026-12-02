@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Azeret_Mono, Bricolage_Grotesque, Geologica } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Analytics } from "@vercel/analytics/next";
+import { TrackClicks } from "@/components/track-clicks";
+import { ConsentBar } from "@/components/consent-bar";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { MODE_SCRIPT } from "@/lib/mode-script";
 import { VIEW_TRANSITION_SCRIPT } from "@/lib/view-transition-script";
@@ -81,9 +83,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           {children}
         </ThemeProvider>
-        {/* Vercel Web Analytics: anonymous page counts, no cookies. Inactive until enabled in the Vercel project. */}
+        {/* Vercel Web Analytics: every visit, no cookie. PostHog starts in instrumentation-client.ts (lib/posthog.ts). */}
         <ProgressBridge />
         <Analytics />
+        {/* Outbound links, downloads and opened folds, counted in one place (components/track-clicks.tsx). */}
+        <TrackClicks />
+        {/* Where the law asks first (the EU, the UK), one line to allow the analytics cookie (components/consent-bar.tsx). */}
+        <ConsentBar />
         {/* Real-visitor load times (LCP, INP, CLS). Inactive until Speed Insights is enabled in the Vercel project. */}
         <SpeedInsights />
       </body>

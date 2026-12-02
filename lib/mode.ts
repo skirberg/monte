@@ -1,8 +1,9 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { track } from "@vercel/analytics";
+import { track } from "@/lib/analytics";
 import { MODE_EVENT, MODE_KEY } from "@/lib/mode-script";
+import { live, posthog } from "@/lib/posthog";
 
 /**
  * Fun or Focus. One site, two behaviors (see DESIGN.md, "Modes"):
@@ -27,6 +28,7 @@ export function setMode(mode: Mode) {
   } catch {}
   window.dispatchEvent(new Event(EVENT));
   track("Mode switched", { mode });
+  if (live()) posthog.register({ monte_mode: mode });
 }
 
 export function useMode(): Mode {

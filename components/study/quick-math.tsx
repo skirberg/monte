@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { track } from "@vercel/analytics";
+import { track } from "@/lib/analytics";
 import { Check, ChevronDown, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { fmt, mt, parseAnswer, pick, plural, r3 } from "@/lib/study/math";

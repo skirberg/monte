@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { REPORT_TARGET, REPORT_URL, REPO_PUBLIC, pageMeta } from "@/lib/seo";
 import { PlainPage } from "@/components/plain-page";
+import { CookieChoice } from "@/components/cookie-choice";
 
-export const metadata: Metadata = pageMeta("/privacy/", "Privacy", "No accounts and nothing about you on a server: your progress stays in your browser. What Monte counts, and what it never keeps.");
+export const metadata: Metadata = pageMeta("/privacy/", "Privacy", "No accounts, and your progress stays in your browser. What Monte counts about how the site is used, and how to turn its cookie off.");
 
 const a = "underline decoration-line-strong underline-offset-4 hover:decoration-ink";
 
@@ -10,7 +11,7 @@ export default function PrivacyPage() {
   return (
     <PlainPage
       title="Privacy"
-      updated="November 19, 2026"
+      updated="December 2, 2026"
       parts={[
         { h: "No accounts", p: "Monte has no sign-up and asks for nothing about you: no name, no email, no password." },
         {
@@ -19,7 +20,16 @@ export default function PrivacyPage() {
         },
         {
           h: "What is counted",
-          p: "Vercel Web Analytics and Speed Insights count page views, a few named moments like a finished drill, and how fast pages load. They set no cookies and build no profile of you.",
+          p: "Vercel Web Analytics and Speed Insights count page views, named moments like a finished lesson, and how fast pages load, with no cookie. PostHog records how the site is used: the pages you open, the clicks and scrolls on them, moments like a started or finished drill, errors, where the visit came from, and a replay of the visit with everything you type hidden. Nothing you type is ever sent.",
+        },
+        {
+          h: "The cookie",
+          p: (
+            <>
+              PostHog sets one first-party cookie so a return visit is linked to the last one; it is never shared with advertisers. In the EU, the UK and Switzerland, Monte asks first: until you say yes, and after a no, the visit is still counted, with no cookie and no replay. Anywhere, you can turn it off here.
+              <CookieChoice />
+            </>
+          ),
         },
         {
           h: "Other sites",
