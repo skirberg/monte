@@ -11,6 +11,7 @@ What changed on [monte.markets](https://monte.markets), newest first. Only chang
 
 **Changed**
 - [Privacy](https://monte.markets/privacy/) and [How it's built](https://monte.markets/built/) say exactly what is counted, and list PostHog, Playwright and Lighthouse.
+- The [brand kit](https://monte.markets/brand/) download now has the Icon Composer file for iPhone and Mac, the dark and tinted icons and the icon in each colourway, and the page shows all five.
 
 ## 2026-12-02: Home and Play
 

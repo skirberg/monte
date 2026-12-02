@@ -130,6 +130,10 @@ async function generate(source: string) {
   add(await socialFiles(fonts, site.get("public/og.png")!, iconPng));
   add(await emailFiles());
   add(colorFiles());
+  // The icon kit brand-kit.mjs draws (npm run brand runs it first): the Icon Composer file with its dark and tinted
+  // appearances, and the icon in each colourway. Listed under the paths the site already serves them from.
+  const walkKit = (d: string): string[] => (existsSync(d) ? readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walkKit(join(d, f)) : [join(d, f)])) : []);
+  for (const f of ["apple", "icon"].flatMap((d) => walkKit(join(DIR, "kit", d)))) kit.set(f.slice(DIR.length + 1), readFileSync(f));
   kit.set("README.txt", readme(version));
   const zipped = zip([...kit].sort(([a], [b]) => a.localeCompare(b)), new Date(`${date}T12:00:00Z`));
   kit.set("kit.zip", zipped);

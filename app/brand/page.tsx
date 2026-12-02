@@ -24,6 +24,14 @@ const card = "rounded-card border border-line bg-paper p-5 md:p-6";
 const rowList = "border-t border-line";
 const rowItem = "border-b border-line py-5";
 const small = "text-sm text-ink-muted";
+// The icon kit's appearances (scripts/brand-kit.mjs): the app icon, its dark and tinted versions, and the logo's colourways.
+const APPEARANCES: [label: string, file: string][] = [
+  ["Default", "kit/icon/monte-icon-default.png"],
+  ["Dark", "kit/apple/monte-dark.png"],
+  ["Tinted", "kit/apple/monte-tinted.png"],
+  ["Light", "kit/icon/monte-icon-light.png"],
+  ["Reversed", "kit/icon/monte-icon-reversed.png"],
+];
 const fileLink = "inline-flex min-h-11 items-center underline decoration-line-strong underline-offset-4 hover:decoration-ink";
 // A link inside a sentence: running text, so it keeps the line's height.
 const textLink = "underline decoration-line-strong underline-offset-4 hover:decoration-ink";
@@ -215,6 +223,33 @@ export default function BrandPage() {
                   ["1024", at("app/icon-1024.png")],
                 ]}
               />
+            </div>
+          </div>
+          <div className={`col-span-4 grid gap-5 md:col-span-12 md:grid-cols-[auto_1fr] md:items-center ${card}`}>
+            <div className="flex items-end gap-3 md:gap-5">
+              {APPEARANCES.map(([label, file]) => (
+                <figure key={label} className="grid justify-items-center gap-2">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={at(file)}
+                    alt=""
+                    width={64}
+                    height={64}
+                    className="size-12 rounded-inner border border-line md:size-16"
+                    // The tinted icon is light on clear: iOS shows it on a dark home screen, so it gets the night ground here.
+                    style={label === "Tinted" ? { background: tok("paper", true) } : undefined}
+                  />
+                  <figcaption className="text-xs text-ink-muted">{label}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <div className="grid gap-1">
+              <p className="font-semibold">iPhone and Mac</p>
+              <p className={small}>
+                The kit has an Icon Composer file, kit/apple/monte.icon: open it in Icon Composer or drop it into Xcode for the default, dark and
+                tinted icons, with glass. Light and reversed are the logo&rsquo;s colourways, for profile pictures, not app icons.
+              </p>
+              <Files items={APPEARANCES.map(([label, file]) => [label, at(file)] as [string, string])} />
             </div>
           </div>
         </Section>

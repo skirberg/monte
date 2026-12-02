@@ -1,5 +1,5 @@
 MONTE BRAND KIT
-https://monte.markets/brand/   version 2026-12-01.c74c546
+https://monte.markets/brand/   version 2026-12-02.a3f9d2a
 
 Monte is a free site for learning statistics by doing: lessons that start with a question, drills with fresh numbers, solvers that show every step, and one real chart a day.
 
@@ -13,6 +13,9 @@ WHAT IS IN EACH FOLDER
   social/  Avatars, the link preview card and banners for X, LinkedIn, YouTube, GitHub, Instagram and
            stories, each sized for its platform and its crop. Wide banners also come in -dark.
   email/   The lockup 400 px wide for a 200 px signature, on white and transparent.
+  kit/     The icon kit. kit/apple/monte.icon opens in Icon Composer or drops into Xcode (default, dark and
+           tinted, with glass); monte-dark.png and monte-tinted.png are flat copies. kit/icon/ has the
+           app icon in each colourway (default, light, reversed) and a 400 px avatar.
   colors/  The tokens as JSON and CSS, and colors.md: HEX, RGB, OKLCH, a CMYK approximation, and the
            contrast of every pair the site uses. monte.tokens.json is the source the site is built from
            (W3C Design Tokens format): the colours by mode, high contrast included, the corners and the motion.

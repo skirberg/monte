@@ -1,10 +1,10 @@
 {
  "name": "Monte",
  "url": "https://monte.markets/brand/",
- "version": "2026-12-01.c74c546",
- "date": "2026-12-01",
- "commit": "c74c546",
- "source": "ccd1be21e25cebdc65c559a058262a35890a98809325494de19e553466a9060f",
+ "version": "2026-12-02.a3f9d2a",
+ "date": "2026-12-02",
+ "commit": "a3f9d2a",
+ "source": "be19d3e964a9d098eb125122a4bade7a9b3a7b49f2026a505a01df34c2fee72e",
  "fonts": [
   {
    "family": "Azeret Mono",
@@ -131,8 +131,110 @@
   {
    "path": "kit.zip",
    "url": "/brand/kit.zip",
-   "bytes": 1313887,
-   "sha256": "848a560487b99bd251ea269c80179d2754d89dd9b23b7b5c2a8eb2e900c35c91"
+   "bytes": 1361392,
+   "sha256": "694c7d0b995f5e01ff077f3feb2abbb0f1c1aed5594b3decfceb5a09c11f5dda"
+  },
+  {
+   "path": "kit/apple/monte-background.svg",
+   "url": "/brand/kit/apple/monte-background.svg",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 160,
+   "sha256": "744f597316bab02d062859309e5d8ba3f8a6c47608fdc3fbba60add65b45257d"
+  },
+  {
+   "path": "kit/apple/monte-dark.png",
+   "url": "/brand/kit/apple/monte-dark.png",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 13337,
+   "sha256": "70bc0cc0426496130a2b721525af8c2f9ebb54ead8a1fc2f8db9f03927dd50ae"
+  },
+  {
+   "path": "kit/apple/monte-foreground.svg",
+   "url": "/brand/kit/apple/monte-foreground.svg",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 1601,
+   "sha256": "a499ad226c7a12501ac9a25a7b46606980804255ea51f88db902ebeead1a4a82"
+  },
+  {
+   "path": "kit/apple/monte-tinted.png",
+   "url": "/brand/kit/apple/monte-tinted.png",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 13232,
+   "sha256": "6822dd1cf0b9dfbbad3d4224308117620b85acb358c6526a4ebb4e20ef660dfc"
+  },
+  {
+   "path": "kit/apple/monte.icon/Assets/curve.svg",
+   "url": "/brand/kit/apple/monte.icon/Assets/curve.svg",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 1601,
+   "sha256": "a499ad226c7a12501ac9a25a7b46606980804255ea51f88db902ebeead1a4a82"
+  },
+  {
+   "path": "kit/apple/monte.icon/icon.json",
+   "url": "/brand/kit/apple/monte.icon/icon.json",
+   "bytes": 1326,
+   "sha256": "bfe5438533c1348a999a342d3a5b6fe3165bbc8b65dad507c4386111d06b935c"
+  },
+  {
+   "path": "kit/icon/monte-avatar-400.png",
+   "url": "/brand/kit/icon/monte-avatar-400.png",
+   "width": 400,
+   "height": 400,
+   "bytes": 3852,
+   "sha256": "2ad8811ff64833c7065484a072c0916eff2d9057f88ec65b17fe9e3c8a15c52a"
+  },
+  {
+   "path": "kit/icon/monte-icon-default.png",
+   "url": "/brand/kit/icon/monte-icon-default.png",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 13121,
+   "sha256": "caf35c50d4f51f46b9ba17c0767788b9b79951b4dc29f1664483d36cfac9b76c"
+  },
+  {
+   "path": "kit/icon/monte-icon-default.svg",
+   "url": "/brand/kit/icon/monte-icon-default.svg",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 1650,
+   "sha256": "8c26495c73041fa997f4974d1924c22a9577e9e9c9e8e8f50e6b85c7b8c5b1ec"
+  },
+  {
+   "path": "kit/icon/monte-icon-light.png",
+   "url": "/brand/kit/icon/monte-icon-light.png",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 13140,
+   "sha256": "9f7b944781632665cca3ed4b89849e11b943fed2e5ca3688521b9382d88734e0"
+  },
+  {
+   "path": "kit/icon/monte-icon-light.svg",
+   "url": "/brand/kit/icon/monte-icon-light.svg",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 1650,
+   "sha256": "904265fafc044d54064d845ae8365ee8262acd2ce98e0d41eaae11dc18eb7e66"
+  },
+  {
+   "path": "kit/icon/monte-icon-reversed.png",
+   "url": "/brand/kit/icon/monte-icon-reversed.png",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 13337,
+   "sha256": "70bc0cc0426496130a2b721525af8c2f9ebb54ead8a1fc2f8db9f03927dd50ae"
+  },
+  {
+   "path": "kit/icon/monte-icon-reversed.svg",
+   "url": "/brand/kit/icon/monte-icon-reversed.svg",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 1650,
+   "sha256": "afada377c4b3fe93aaf8811289e5fc7567c57dab8c6b8255812a42497c30778d"
   },
   {
    "path": "logo/monte-logo-black-1024.png",
@@ -457,8 +559,8 @@
   {
    "path": "README.txt",
    "url": "/brand/README.txt",
-   "bytes": 3270,
-   "sha256": "aa0328d40f15837b84cdcf5dce9c6be4a028bfa72987c2917feec4f6a2ee01ae"
+   "bytes": 3567,
+   "sha256": "84651db5daf44627e80a13acd05975a37c58b56f51c7318aac6af2b5678c12e6"
   },
   {
    "path": "social/avatar-400.png",
