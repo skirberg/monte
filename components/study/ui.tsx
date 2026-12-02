@@ -19,7 +19,7 @@ export const btn = {
 
 /** A filter or preset pill. The pill is 40 px and drawn behind the label; the button around it is 44 px, so it is a full tap target without looking bigger. */
 export const chip =
-  "relative isolate inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-transparent px-3.5 text-sm text-ink before:absolute before:-inset-x-px before:inset-y-px before:-z-10 before:rounded-full before:border before:border-line-strong before:transition-colors before:duration-150 hover:before:border-ink aria-pressed:before:border-ink aria-pressed:before:bg-clay-tint aria-[current=page]:font-medium aria-[current=page]:before:border-2 aria-[current=page]:before:border-ink";
+  "relative isolate inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-transparent px-3.5 text-sm text-ink before:absolute before:-inset-x-px before:inset-y-px before:-z-10 before:rounded-full before:border before:border-line-strong before:transition-colors before:duration-150 hover:before:border-ink aria-pressed:before:border-ink aria-pressed:before:bg-sand aria-pressed:font-medium aria-[current=page]:font-medium aria-[current=page]:before:border-2 aria-[current=page]:before:border-ink";
 
 export const linkBtn = "inline-flex min-h-8 items-center gap-1.5 text-sm text-ink underline-offset-4 underline decoration-line-strong hover:decoration-ink";
 

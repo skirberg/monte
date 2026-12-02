@@ -273,13 +273,10 @@ function CaseCard({ c, hint, onResult, onNext, last }: { c: Case; hint: "open" |
                 onClick={() => choose(k.id)}
                 aria-pressed={pick === k.id}
                 disabled={!!pick && state === "off"}
-                className={cn(
-                  "flex min-h-12 items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-left transition-colors duration-150",
-                  !pick && "border-line-strong hover:border-ink hover:bg-sand",
-                  state === "right" && "border-ink bg-ink text-paper",
-                  state === "wrong" && "border-clay bg-clay-tint",
-                  state === "off" && "border-line text-ink-muted disabled:opacity-60",
-                )}
+                // The answer tiles lessons use (DESIGN.md, Shape): right in clay, your miss in red, the rest settle back.
+                // Before Dec 2 2026 this page had its own: right in ink and a wrong pick in clay, the colours reversed.
+                className="choice flex min-h-12 items-center justify-between gap-3 px-4 py-2.5 text-left"
+                data-state={state === "right" || state === "wrong" ? state : undefined}
               >
                 <span>{k.label}</span>
                 {state === "right" && <Check className="size-4 flex-none" aria-label="right answer" />}
@@ -292,8 +289,8 @@ function CaseCard({ c, hint, onResult, onNext, last }: { c: Case; hint: "open" |
 
       <div aria-live="polite" className="grid gap-5">
         {pick && (
-          <p className={cn("rounded-xl p-4", pick === c.kind ? "bg-sand" : "bg-clay-tint")}>
-            <b className="font-semibold">{pick === c.kind ? "Right. " : "Not this one. "}</b>
+          <p>
+            <b className={cn("font-semibold", pick === c.kind ? "text-success" : "text-danger")}>{pick === c.kind ? "Right. " : "Not this one. "}</b>
             {pickNote(c, pick)}
           </p>
         )}
@@ -324,8 +321,8 @@ function CaseCard({ c, hint, onResult, onNext, last }: { c: Case; hint: "open" |
 
         {graded && (
           <div className="grid gap-3">
-            <p className={cn("rounded-xl p-4", graded.ok ? "bg-sand" : "bg-clay-tint")}>
-              <b className="font-semibold">{graded.ok ? "Right." : "Not quite."}</b> {graded.ok ? `It's ${shown(c)}.` : graded.slip ?? "Here is the work."}
+            <p>
+              <b className={cn("font-semibold", graded.ok ? "text-success" : "text-danger")}>{graded.ok ? "Right." : "Not quite."}</b> {graded.ok ? `It's ${shown(c)}.` : graded.slip ?? "Here is the work."}
             </p>
             <ol className="grid gap-1 border-l-2 border-line pl-4 tabular-nums">
               {c.steps.map((s) => (

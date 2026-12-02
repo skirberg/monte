@@ -177,3 +177,14 @@ test("the due link opens the cards on Due today", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Practice terms" })).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test("Three questions marks a miss the way lessons do", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/start/");
+  // Case 1 asks about one bottle: "One value" is right. Pick the trap instead.
+  await page.getByRole("button", { name: "An average or total of many" }).click();
+  await expect(page.getByRole("button", { name: /An average or total of many/ })).toHaveAttribute("data-state", "wrong");
+  await expect(page.getByRole("button", { name: /^One value/ })).toHaveAttribute("data-state", "right");
+  await expect(page.getByText("Not this one.")).toBeVisible();
+  expect(errors).toEqual([]);
+});

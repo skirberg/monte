@@ -2,6 +2,15 @@
 
 What changed on [monte.markets](https://monte.markets), newest first. Only changes a visitor would notice, plus the tooling a contributor needs to know about.
 
+## 2026-12-02: the rest of the pages
+
+**Changed**
+- A [topic page](https://monte.markets/learn/normal/) shows your progress as three stops on one line with Test out beside it, and its lessons as rows; the open topic in the list is shaded instead of black.
+- [Quick math](https://monte.markets/practice/math/)'s practice tips moved under the tricks, and selected chips there, on [Sources](https://monte.markets/sources/) and in the drill are shaded, not orange.
+
+**Fixed**
+- [Three questions](https://monte.markets/learn/start/) colours answers like every lesson: the right answer orange, your miss red. It had them the other way round.
+
 ## 2026-12-02: tested the way people use it
 
 **Fixed**

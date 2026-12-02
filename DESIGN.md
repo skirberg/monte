@@ -143,6 +143,16 @@ A pass over all 140 pages at 390 and 1440 found no broken page but four page fra
 - **WCAG 2.2 found two things the 2.1 check had not.** The header's Jump to button had an aria-label that left out the visible ⌘K, so a voice user's "click Jump to ⌘K" matched nothing (2.5.3, label in name): its name is now its own words plus a hidden description, with no aria-label. And `content-visibility: auto`, tried on /brand/ to cut main-thread time, left sections unrendered for axe, which then misread their colours and tap targets; it was taken out, and /brand/'s blocking time stays a Lighthouse warning.
 - **The checks gate.** CI runs `npm run qa` and Lighthouse as jobs beside the main check; before, axe ran only by hand. axe runs WCAG 2.2 AA (`wcag21a` and `wcag22aa` added, which turns on the target-size rule). Lighthouse audits twelve pages three times each with real throttling: accessibility and SEO must be 100, best practices 95, layout shift under 0.1 and the largest paint under 3 s; performance under 85 and blocking time over 500 ms warn. Lighthouse's default simulated mode counts React's streamed reveal as waiting on every script and reported a largest paint of 3.2 to 4.4 s where Chrome measured 0.8 to 1 s on the same throttled phone, so it is not used.
 
+### The rest of the pages (December 2, 2026)
+
+A pass over every page not yet reworked (each Learn view, Practice, Tools, Sources, every game and decision, Privacy, the 404), at 390 and 1440. Most already shared their frame. What did not:
+
+- **A topic page** was the card soup /learn/ and /built/ had shed: its progress as three sand boxes with a lone Test out under them, its five lessons as five bordered boxes, and the open topic in the sidebar as a solid black bar, heavier than the page's own title. The progress is now three stops on one line, each label under its stop so the line never crosses a word, with Test out at the end of the row; the lessons are hairline rows with the next one on sand; the open topic is sand with an ink edge.
+- **Three questions had its own answer colours, the wrong way round**: the right answer turned ink and your miss turned clay, where every lesson and drill turns the right answer clay and the miss red. It uses the shared answer tile (`.choice`) now, and its feedback is the verdict word in colour, not a tinted box. `e2e/flows.spec.ts` checks it.
+- **A selected chip was clay** (Quick math's categories, Sources' filters, the drill's topics): clay means the number. It is sand with an ink edge now, as a segmented control's current tab is paper on sand.
+- **Quick math** had one closed fold floating beside its card. Reading belongs in closed folds at the end (Less text): How to practice so it sticks sits under the tricks.
+- **Left as they are:** the formula sheet, frameworks, terms, Tools, Sources, the games, the decisions, Privacy and the 404. They read as the same site; changing them would be change for its own sake.
+
 ### Pages are tested the way people use them (December 2, 2026)
 
 Until now a layout could drift with every check green: the checks read numbers, contrast and markup, and nothing looked at the page. Playwright Test (`@playwright/test`, pinned) now does both at 390 and 1440 on the built site:

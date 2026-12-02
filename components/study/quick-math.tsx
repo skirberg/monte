@@ -90,7 +90,8 @@ export function QuickMath() {
 
   return (
     <div className="grid gap-8 pb-8">
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-10">
+      {/* One column, the reading folded at the end (Dec 2 2026): a lone closed fold used to float beside the card. */}
+      <div className="grid max-w-content gap-6">
         <div className="grid content-start gap-4">
           {!run && !done && (
             <section aria-labelledby="ms-t" className={card}>
@@ -261,19 +262,6 @@ export function QuickMath() {
           )}
         </div>
 
-        <Fold title="How to practice so it sticks" className="self-start">
-          <ul className="divide-y divide-line border-y border-line">
-            {HABITS.map(([b, s], i) => (
-              <li key={b} className="grid grid-cols-[1.5rem_1fr] gap-x-2 py-3.5">
-                <span className="font-mono text-sm text-ink-muted">{i + 1}</span>
-                <span className="grid gap-0.5">
-                  <b>{b}</b>
-                  <span className="text-sm text-ink-muted">{s}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Fold>
       </div>
 
       <section aria-labelledby="tricks-t" className="grid gap-3">
@@ -300,6 +288,19 @@ export function QuickMath() {
           ))}
         </ul>
       </section>
+      <Fold title="How to practice so it sticks">
+        <ul className="divide-y divide-line border-y border-line">
+          {HABITS.map(([b, s], i) => (
+            <li key={b} className="grid grid-cols-[1.5rem_1fr] gap-x-2 py-3.5">
+              <span className="font-mono text-sm text-ink-muted">{i + 1}</span>
+              <span className="grid gap-0.5">
+                <b>{b}</b>
+                <span className="text-sm text-ink-muted">{s}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Fold>
     </div>
   );
 }

@@ -12,10 +12,10 @@ import { isWon, statsFor, useStudyProgress } from "@/lib/study/progress";
 import { useLearnQuery } from "@/components/study/learn-bar";
 import { eyebrow } from "@/components/study/ui";
 
-function Status({ id, current }: { id: TopicId; current: boolean }) {
+function Status({ id }: { id: TopicId }) {
   const p = useStudyProgress();
   const d = statsFor(p, id);
-  const cls = cn(eyebrow, "ml-auto flex shrink-0 items-center gap-1", current ? "text-paper/75" : isWon(p, id) && "text-clay-ink");
+  const cls = cn(eyebrow, "ml-auto flex shrink-0 items-center gap-1", isWon(p, id) && "text-clay-ink");
   if (isWon(p, id))
     return (
       <span className={cls}>
@@ -44,11 +44,11 @@ function TopicList({ active, onPick }: { active?: string; onPick?: () => void })
               href={study.topic(t.id)}
               onClick={onPick}
               aria-current={t.id === active ? "true" : undefined}
-              className="flex min-h-11 items-center gap-3 px-3 py-2 text-base transition-colors hover:bg-sand aria-[current=true]:bg-ink aria-[current=true]:text-paper"
+              className="flex min-h-11 items-center gap-3 px-3 py-2 text-base transition-colors hover:bg-sand aria-[current=true]:bg-sand aria-[current=true]:font-semibold aria-[current=true]:shadow-[inset_3px_0_0_var(--ink)]"
             >
-              <span className={cn("w-6 font-mono text-xs tabular-nums", t.id === active ? "text-paper/75" : "text-ink-muted")}>{t.n}</span>
+              <span className={cn("w-6 font-mono text-xs tabular-nums", "text-ink-muted")}>{t.n}</span>
               <span>{t.short}</span>
-              <Status id={t.id} current={t.id === active} />
+              <Status id={t.id} />
             </Link>
           </li>
         ))}

@@ -27,38 +27,42 @@ export function TopicPath({ id }: { id: TopicId }) {
       ? { on: true, star: true, label: "Expert", sub: `${Math.round(EXPERT.n * EXPERT.pass)} of ${EXPERT.n} on the fast clock` }
       : { on: won, label: "Master", sub: "80% on a drill of 8 or more" },
   ];
+  // Three stops on one line, as Learn's path draws the topics (Dec 2 2026): before, three sand boxes and a lone button
+  // under them. The next step, Test out or Go Expert, ends the same row.
   return (
-    <>
-    <ol aria-label="Your progress on this topic" className="my-4 grid grid-cols-3 gap-2">
-      {steps.map((s) => (
-        <li key={s.label} className="flex items-start gap-2.5 rounded-inner bg-sand px-2.5 py-2 sm:px-3 sm:py-2.5">
-          <span
-            aria-hidden
-            className={cn(
-              "mt-px grid size-[22px] flex-none place-items-center rounded-full border-[1.5px]",
-              s.on ? "border-clay bg-clay text-paper" : "border-line-strong",
-            )}
-          >
-            {s.on && ("star" in s ? <Star className="size-[13px] fill-current" strokeWidth={2} /> : <Check className="size-[13px]" strokeWidth={3} />)}
-          </span>
-          <span className="min-w-0">
-            <b className="block whitespace-nowrap text-sm">
-              {s.label}
-              <span className="sr-only">{s.on ? ", done" : ", not yet"}</span>
-            </b>
-            <span className="hidden text-xs leading-tight text-ink-muted min-[30rem]:block">{s.sub}</span>
-          </span>
-        </li>
-      ))}
-    </ol>
-    {/* One next step: test out to master it, or Expert once it is mastered. */}
-    {!expert && (
-      <Link href={won ? study.drillExpert(id) : study.drillTopic(id)} className={cn(btn.ghost, "btn-sm")}>
-        {won ? <Star className="size-4" aria-hidden /> : null}
-        {won ? "Go Expert" : "Test out"}
-      </Link>
-    )}
-    </>
+    <div className="my-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+      <ol aria-label="Your progress on this topic" className="relative grid min-w-0 flex-[1_1_22rem] grid-cols-3 gap-3">
+        <span aria-hidden className="absolute left-[11px] right-[calc((100%-1.5rem)/3-11px)] top-[11px] h-px bg-line-strong" />
+        {steps.map((s) => (
+          // The label sits under its stop, so the line runs only through the stops, never through a word.
+          <li key={s.label} className="relative grid justify-items-start gap-1.5">
+            <span
+              aria-hidden
+              className={cn(
+                "grid size-[22px] flex-none place-items-center rounded-full border-[1.5px] ring-4 ring-paper",
+                s.on ? "border-clay bg-clay text-paper" : "border-line-strong bg-paper",
+              )}
+            >
+              {s.on && ("star" in s ? <Star className="size-[13px] fill-current" strokeWidth={2} /> : <Check className="size-[13px]" strokeWidth={3} />)}
+            </span>
+            <span className="min-w-0">
+              <b className="block whitespace-nowrap text-sm">
+                {s.label}
+                <span className="sr-only">{s.on ? ", done" : ", not yet"}</span>
+              </b>
+              <span className="hidden text-xs leading-tight text-ink-muted min-[30rem]:block">{s.sub}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+      {/* One next step: test out to master it, or Expert once it is mastered. */}
+      {!expert && (
+        <Link href={won ? study.drillExpert(id) : study.drillTopic(id)} className={cn(btn.ghost, "btn-sm")}>
+          {won ? <Star className="size-4" aria-hidden /> : null}
+          {won ? "Go Expert" : "Test out"}
+        </Link>
+      )}
+    </div>
   );
 }
 
@@ -273,7 +277,8 @@ export function TopicLessons({ id }: { id: TopicId }) {
       <h2 id="lessons-t" className="font-display text-xl font-semibold">
         {ls.length} lessons · 3 min each
       </h2>
-      <ol className="grid gap-2">
+      {/* Hairline rows, the next one on sand (Dec 2 2026): five bordered boxes read as five cards of equal weight. */}
+      <ol className="divide-y divide-line border-y border-line">
         {ls.map((l, i) => {
           const done = !!p.lessons?.[`${id}/${l.slug}`], next = i === nextI;
           return (
@@ -282,8 +287,8 @@ export function TopicLessons({ id }: { id: TopicId }) {
                 href={study.lesson(id, l.slug)}
                 aria-current={next ? "step" : undefined}
                 className={cn(
-                  "grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-3 rounded-inner border px-3 py-2.5 transition-colors",
-                  next ? "border-ink bg-sand hover:bg-sand-2" : "border-line hover:border-ink",
+                  "-mx-3 grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-3 rounded-inner px-3 py-2.5 transition-colors",
+                  next ? "bg-sand hover:bg-sand-2" : "hover:bg-sand",
                 )}
               >
                 <span
