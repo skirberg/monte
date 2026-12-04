@@ -5,10 +5,26 @@ import { track } from "@/lib/analytics";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
+const STALE_CODE = /Failed to load chunk|Loading chunk|ChunkLoadError|dynamically imported module|Importing a module script failed/i;
+const RELOADED = "monte-reloaded";
+
 /** A page that crashed outright. Same court as the 404: say what happened, offer a retry and a way home. */
 export default function PageError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   React.useEffect(() => {
-    track("Page crashed", { path: location.pathname, error: String(error?.message ?? error).slice(0, 120) });
+    const message = String(error?.message ?? error);
+    // A tab opened before a deploy can ask for a code file that has since changed or failed to arrive: a fresh load gets
+    // the current one. Once per page and tab (sessionStorage), so a real bug still lands on this page instead of a loop.
+    let reloading = false;
+    if (STALE_CODE.test(message)) {
+      try {
+        if (sessionStorage.getItem(RELOADED) !== location.pathname) {
+          sessionStorage.setItem(RELOADED, location.pathname);
+          reloading = true;
+        }
+      } catch {}
+    }
+    track("Page crashed", { path: location.pathname, error: message.slice(0, 120), reloading });
+    if (reloading) location.reload();
   }, [error]);
   return (
     <>

@@ -2,6 +2,11 @@
 
 What changed on [monte.markets](https://monte.markets), newest first. Only changes a visitor would notice, plus the tooling a contributor needs to know about.
 
+## 2026-12-04: a stale page heals itself
+
+**Fixed**
+- A tab open across a deploy, or on a flaky connection, could ask for a code file that did not arrive and land on the crash page. It now reloads once and carries on; a second failure still shows the crash page, so a real bug is never hidden. Found in the first two days of PostHog data: four crashes, all this.
+
 ## 2026-12-02: everything counted
 
 **Added**
