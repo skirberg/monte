@@ -140,7 +140,7 @@ export function Drill() {
     setValue("");
     setRun(newRun(mode, mods, count, seconds, mock, fixed, !untimed));
     setNow(Date.now());
-    track("Drill started", { mode });
+    track("Drill started", { mode, via: "button" });
     focusCard();
   };
 
@@ -160,7 +160,8 @@ export function Drill() {
   React.useEffect(() => {
     if (!link) return;
     if (link.run) {
-      track("Drill started", { mode: link.run.mode });
+      // Opened from a link: the set starts on load, so crawlers that follow drill links count too. via lets a funnel tell them apart.
+      track("Drill started", { mode: link.run.mode, via: "link" });
       focusCard();
     }
     router.replace(study.drill, { scroll: false });

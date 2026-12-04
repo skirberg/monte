@@ -5,6 +5,7 @@ What changed on [monte.markets](https://monte.markets), newest first. Only chang
 ## 2026-12-04: a stale page heals itself
 
 **Fixed**
+- Drill starts say whether a button or a link began them (`via`), so crawlers that land on drill links can be left out of the funnel.
 - A tab open across a deploy, or on a flaky connection, could ask for a code file that did not arrive and land on the crash page. It now reloads once and carries on; a second failure still shows the crash page, so a real bug is never hidden. Found in the first two days of PostHog data: four crashes, all this.
 
 ## 2026-12-02: everything counted
