@@ -2,6 +2,16 @@
 
 What changed on [monte.markets](https://monte.markets), newest first. Only changes a visitor would notice, plus the tooling a contributor needs to know about.
 
+## 2027-01-01: who makes it, and where a program looks
+
+**Added**
+- The footer names Sami Kirberg beside the GitHub mark, and the page data search engines read names the same person on every page that has a maker.
+- For programs: `/openapi.json` describes the open data, and `/.well-known/ai-catalog.json` and the card it points to say where the MCP server is. `llms.txt` links all three.
+- `CITATION.cff`, so the repository's "Cite this repository" works.
+
+**Changed**
+- The home page's title says what a person types: "Monte: learn statistics free, one idea at a time".
+
 ## 2026-12-04: a stale page heals itself
 
 **Fixed**

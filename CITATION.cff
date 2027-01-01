@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: "Monte: statistics, one idea at a time"
+message: "If you use Monte in teaching or research, please cite it as below."
+type: software
+authors:
+  - given-names: Sami
+    family-names: Kirberg
+    website: "https://github.com/skirberg"
+url: "https://monte.markets"
+repository-code: "https://github.com/skirberg/monte"
+keywords:
+  - statistics
+  - probability
+  - interactive learning
+  - model context protocol

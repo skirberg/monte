@@ -1,0 +1,91 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Monte open data",
+    "version": "1",
+    "description": "Statistics lessons, a glossary, a formula sheet and free sources as static JSON. No key, read only. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): reuse it with credit to monte.markets. Code: MIT.",
+    "contact": {
+      "name": "Sami Kirberg",
+      "url": "https://github.com/skirberg"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://monte.markets"
+    }
+  ],
+  "paths": {
+    "/api/v1/topics.json": {
+      "get": {
+        "operationId": "topics",
+        "summary": "Every topic: the idea in one paragraph, why it matters, its formulas, a memory hook, the common trap and its page.",
+        "responses": {
+          "200": {
+            "description": "JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/terms.json": {
+      "get": {
+        "operationId": "terms",
+        "summary": "The glossary: each term with its meaning, an example and its topic.",
+        "responses": {
+          "200": {
+            "description": "JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/formulas.json": {
+      "get": {
+        "operationId": "formulas",
+        "summary": "The formula sheet by topic, each row with a worked example.",
+        "responses": {
+          "200": {
+            "description": "JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sources.json": {
+      "get": {
+        "operationId": "sources",
+        "summary": "Free courses, books, videos and references, with why each is worth it and the date it was checked.",
+        "responses": {
+          "200": {
+            "description": "JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

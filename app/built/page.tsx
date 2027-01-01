@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Accessibility, Activity, ArrowUpRight, Award, Braces, Brush, ChartNoAxesColumn, ChevronDown, Cookie, Gauge, MousePointerClick, Coins, Compass, Contrast, FileSpreadsheet, FileText, Flame, FlaskConical, Hand, Headphones, Image as ImageIcon, Keyboard, MessageSquareText, Monitor, Pause, Plug, Search, ShieldCheck, Smartphone, Sparkles, SquareCode, Type, Zap, type LucideIcon } from "lucide-react";
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/cn";
-import { REPORT_TARGET, REPORT_URL, REPO_PUBLIC, REPO_URL, pageMeta } from "@/lib/seo";
+import { REPORT_TARGET, REPORT_URL, REPO_PUBLIC, REPO_URL, pageMeta, MAKER, PROFILE } from "@/lib/seo";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Motion } from "@/components/landing/motion-bits";
@@ -166,8 +166,6 @@ const SOURCES: [string, string][] = [
   ["Monty Hall problem: history and the 1990 Parade column", "https://en.wikipedia.org/wiki/Monty_Hall_problem"],
 ];
 
-const MAKER = "Sami Kirberg";
-const PROFILE = "https://github.com/skirberg";
 
 /** Every page in the sitemap: the count the Build stage shows. */
 const PAGE_COUNT = sitemap().length;

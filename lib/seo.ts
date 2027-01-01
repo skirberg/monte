@@ -243,3 +243,8 @@ export const pageAlternates = (path: string) => ({ canonical: path, ...(hasMarkd
 export function pageMeta(path: string, title: string, description: string) {
   return { title, description, alternates: pageAlternates(path), ...pageShare(path, title, description, sectionImage(path)) };
 }
+
+/** Who makes Monte: one entity, named the same way on every site he makes, so a search engine can join them. */
+export const MAKER = "Sami Kirberg";
+export const PROFILE = "https://github.com/skirberg";
+export const PERSON = { "@type": "Person", "@id": `${PROFILE}#person`, name: MAKER, alternateName: "skirberg", url: PROFILE, sameAs: [PROFILE] };

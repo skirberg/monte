@@ -17,13 +17,32 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync,
 import { dirname, join } from "node:path";
 import { DATA, TOPICS } from "@/lib/study/data";
 import { study } from "@/lib/study/routes";
-import { REPO_PUBLIC, SITE_NAME, SITE_URL, abs } from "@/lib/seo";
+import { MAKER, PROFILE, REPO_PUBLIC, SITE_NAME, SITE_URL, abs } from "@/lib/seo";
 import { LESSONS, lessonsFor } from "@/lib/study/lessons";
 import { qaLines, stepText, twins, type Twin, type TwinGroup } from "./lib/markdown";
 
 const OUT = "public/api/v1";
 // The code's licence is named only while the code can be read (REPO_PUBLIC in lib/seo.ts).
 const LICENSE = `CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): reuse it with credit to ${SITE_URL.replace("https://", "")}.${REPO_PUBLIC ? " Code: MIT." : ""}`;
+
+const SERVER = JSON.parse(readFileSync("server.json", "utf8"));
+const MCP: string = SERVER.remotes[0].url;
+
+/** The files a program looks for on a domain it has never seen: the MCP server's card, the catalog that points to it, and
+ *  the JSON files as OpenAPI. The card says where the server is, never what its tools are: those come from the server. */
+function discovery(endpoints: { path: string; about: string }[]) {
+  const { name, title, description, version, websiteUrl, repository, remotes } = SERVER;
+  const card = "/.well-known/mcp/server-card.json";
+  mkdirSync("public/.well-known/mcp", { recursive: true });
+  write(`public${card}`, json({ $schema: "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json", name, title, description, version, websiteUrl, ...(REPO_PUBLIC ? { repository } : {}), remotes }));
+  write("public/.well-known/ai-catalog.json", json({ specVersion: "1.0", entries: [{ identifier: "urn:air:monte.markets:mcp:statistics", type: "application/mcp-server-card+json", url: abs(card) }] }));
+  write("public/openapi.json", json({
+    openapi: "3.1.0",
+    info: { title: `${SITE_NAME} open data`, version: "1", description: `Statistics lessons, a glossary, a formula sheet and free sources as static JSON. No key, read only. ${LICENSE}`, contact: { name: MAKER, url: PROFILE } },
+    servers: [{ url: SITE_URL }],
+    paths: Object.fromEntries(endpoints.map((e) => [e.path, { get: { operationId: e.path.split("/").pop()!.replace(".json", ""), summary: e.about, responses: { 200: { description: "JSON", content: { "application/json": { schema: { type: "object" } } } } } } }])),
+  }));
+}
 
 /** Plain text from the lesson strings: drop the few inline tags, keep a literal "<" or ">" in math. */
 const plain = (s: string) =>
@@ -119,18 +138,20 @@ function main() {
   write("sources.json", json({ ...meta, count: sources.length, categories: DATA.sources.cats, sources }));
 
   const endpoint = (path: string, about: string, count: number) => ({ path: `/api/v1/${path}`, url: abs(`/api/v1/${path}`), about, count });
+  const endpoints = [
+      endpoint("topics.json", "Every topic: the idea in one paragraph, why it matters, its formulas, a memory hook, the common trap and its page.", topics.length),
+      endpoint("terms.json", "The glossary: each term with its meaning, an example and its topic.", terms.length),
+      endpoint("formulas.json", "The formula sheet by topic, each row with a worked example.", formulas.reduce((n, t) => n + t.rows.length, 0)),
+      endpoint("sources.json", "Free courses, books, videos and references, with why each is worth it and the date it was checked.", sources.length),
+  ];
+  discovery(endpoints);
   write("index.json", json({
     name: `${SITE_NAME} open data`,
     about: "The lesson content behind monte.markets as static JSON: business statistics topics, a glossary, a formula sheet with worked examples, and recommended free sources. No key needed, read only.",
     version: 1,
     ...meta,
     contentHash: hash,
-    endpoints: [
-      endpoint("topics.json", "Every topic: the idea in one paragraph, why it matters, its formulas, a memory hook, the common trap and its page.", topics.length),
-      endpoint("terms.json", "The glossary: each term with its meaning, an example and its topic.", terms.length),
-      endpoint("formulas.json", "The formula sheet by topic, each row with a worked example.", formulas.reduce((n, t) => n + t.rows.length, 0)),
-      endpoint("sources.json", "Free courses, books, videos and references, with why each is worth it and the date it was checked.", sources.length),
-    ],
+    endpoints,
     plainText: abs("/llms.txt"),
   }));
 
@@ -235,7 +256,9 @@ function llms(topics: { name: string; line: string; url: string }[], updated: st
     "",
     `> ${SITE_NAME} (${SITE_URL}) is a free site for learning business statistics, one idea at a time. Fourteen topics from data and sampling to multiple regression, each with a plain explanation, a worked example, an interactive lab and timed drills. Games teach the same ideas with real data, and every formula is on one sheet with a worked example.`,
     "",
-    `The lesson content is also published as static JSON (no key needed). ${LICENSE} Updated ${updated}.`,
+    `The lesson content is also published as static JSON (no key needed), described in [openapi.json](${abs("/openapi.json")}), and as an MCP server at ${MCP}. ${LICENSE} Updated ${updated}.`,
+    "",
+    `Made by ${MAKER}: [github.com/skirberg](${PROFILE})`,
     "",
     ...(list.length
       ? [

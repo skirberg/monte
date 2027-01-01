@@ -2,7 +2,9 @@
 
 > Monte (https://monte.markets) is a free site for learning business statistics, one idea at a time. Fourteen topics from data and sampling to multiple regression, each with a plain explanation, a worked example, an interactive lab and timed drills. Games teach the same ideas with real data, and every formula is on one sheet with a worked example.
 
-The lesson content is also published as static JSON (no key needed). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): reuse it with credit to monte.markets. Code: MIT. Updated 2026-11-19.
+The lesson content is also published as static JSON (no key needed), described in [openapi.json](https://monte.markets/openapi.json), and as an MCP server at https://mcp.monte.markets/mcp. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): reuse it with credit to monte.markets. Code: MIT. Updated 2026-11-19.
+
+Made by Sami Kirberg: [github.com/skirberg](https://github.com/skirberg)
 
 Each content page (the home page, every topic and lesson, the formula sheet, the glossary, every decision, game and solver) is also plain Markdown at its path without the trailing slash, plus .md: /learn/normal/ is /learn/normal.md and the home page is /index.md. Each page names its twin with `<link rel="alternate" type="text/markdown">`, and the lists below link to the twins.
 

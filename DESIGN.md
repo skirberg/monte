@@ -236,6 +236,8 @@ Why: in eight weeks search sent about 45 visitors, nearly all searching the name
 - Where it lives: `heading`, `title` and `description` in `lib/decide/tools.ts`; `GAME_SEARCH` and `SOLVER_SEARCH` in `lib/seo.ts`, beside `TOPIC_SEARCH`.
 - Structured data says only what is true: decisions and solvers are free web applications (`WebApplication`) with breadcrumbs. No FAQPage or HowTo: no page shows a FAQ, Google shows FAQ results only for government and health sites, and it dropped HowTo results in 2023.
 
+January 1, 2027: the home page follows the rule too. Its title is "Monte: learn statistics free, one idea at a time"; the headline on the page stays his line.
+
 ## The code, while it is private (November 22, 2026)
 
 The repository is private, so a link to it is a 404 for every visitor, and "open source" is a claim nobody can check. One switch, `REPO_PUBLIC` in `lib/seo.ts` beside `REPO_URL`, decides both. While it is false:

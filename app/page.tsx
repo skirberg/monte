@@ -11,7 +11,7 @@ import { Motion, Reveal } from "@/components/landing/motion-bits";
 import type { Metadata } from "next";
 import { GAMES, TOPICS, playHref, studyHref } from "@/lib/site-data";
 import { JsonLd } from "@/components/json-ld";
-import { SITE_NAME, SITE_URL, pageAlternates } from "@/lib/seo";
+import { SITE_NAME, SITE_URL, pageAlternates, PERSON } from "@/lib/seo";
 import { study } from "@/lib/study/routes";
 import { Section, grid } from "@/components/layout/section";
 
@@ -54,7 +54,7 @@ export default function Home() {
           isAccessibleForFree: true,
           offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
           about: "Statistics",
-          creator: { "@type": "Person", name: "Sami Kirberg", url: "https://github.com/skirberg" },
+          creator: PERSON,
         }}
       />
       <SiteHeader mode="landing" />

@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Sami Kirberg", url: "https://github.com/skirberg" }],
   creator: "Sami Kirberg",
   title: {
-    default: `${SITE_NAME}: statistics, one idea at a time`,
+    default: `${SITE_NAME}: learn statistics free, one idea at a time`,
     template: `%s · ${SITE_NAME}`,
   },
   description:

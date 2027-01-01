@@ -10,7 +10,7 @@ import { btn } from "@/components/study/ui";
 import { cn } from "@/lib/cn";
 import { BOILERPLATE } from "@/lib/brand";
 import { NameRow } from "@/components/brand/name-row";
-import { REPORT_TARGET, REPORT_URL, REPO_PUBLIC, REPO_URL, SITE_NAME, abs, pageMeta } from "@/lib/seo";
+import { REPORT_TARGET, REPORT_URL, REPO_PUBLIC, REPO_URL, SITE_NAME, abs, pageMeta, MAKER, PERSON, PROFILE } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta(
   "/about/",
@@ -18,8 +18,6 @@ export const metadata: Metadata = pageMeta(
   "Monte is a free site for learning statistics by doing. Where it began, what it promises, where the name comes from and who makes it.",
 );
 
-const MAKER = "Sami Kirberg";
-const PROFILE = "https://github.com/skirberg";
 
 /** The one line under the title: the idea of the site, which the pile beside it draws. */
 const LINE = "You do something first. Then the idea shows up.";
@@ -93,7 +91,7 @@ export default function AboutPage() {
           url: abs("/about/"),
           description: BOILERPLATE.short,
           about: { "@type": "WebSite", name: SITE_NAME, url: abs("/") },
-          author: { "@type": "Person", name: MAKER, url: PROFILE },
+          author: PERSON,
         }}
       />
       <main id="main" tabIndex={-1} className="pb-section outline-none">
