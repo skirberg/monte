@@ -12,6 +12,9 @@ What changed on [monte.markets](https://monte.markets), newest first. Only chang
 **Changed**
 - The home page's title says what a person types: "Monte: learn statistics free, one idea at a time".
 
+**Fixed**
+- A daily chart from an earlier day shows the same months it did that day. The data refresh was losing the oldest month of each series, and a chart that needed it fell back to the newest stretch.
+
 ## 2026-12-04: a stale page heals itself
 
 **Fixed**

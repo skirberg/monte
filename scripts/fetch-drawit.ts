@@ -10,6 +10,7 @@
 
 import { readFileSync, writeFileSync, renameSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { keepOlder } from "../lib/play/keep-older";
 
 const OUT = fileURLToPath(new URL("../lib/play/data/drawit.json", import.meta.url));
 const TIMEOUT = 10000;
@@ -83,7 +84,7 @@ async function main() {
     try {
       const pts = points(kind, await history(t));
       if (pts.length < 30) throw new Error(`only ${pts.length} points`);
-      series[t] = { cadence: "month", points: pts };
+      series[t] = { cadence: "month", points: keepOlder(old?.series?.[t]?.points, pts) };
       fresh++;
     } catch (e) {
       console.warn(`fetch-drawit: ${t} failed (${e instanceof Error ? e.message : e}), keeping the last saved series`);

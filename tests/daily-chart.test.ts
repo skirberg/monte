@@ -1,3 +1,4 @@
+import { keepOlder } from "@/lib/play/keep-older";
 import { describe, expect, it } from "vitest";
 import DATA from "@/lib/play/data/drawit.json";
 import { DAILY_START, dailyNumber, dailyRound, dayBefore, emptyDaily, parseDaily, recordDaily, shareText, sparks, streakOn, untilMidnight } from "@/lib/play/daily";
@@ -38,6 +39,13 @@ describe("daily chart", () => {
       expect(dailyRound(day).labels).toEqual(dailyRound(day).labels);
       expect(dailyRound(day, more).labels, day).toEqual(dailyRound(day).labels);
     }
+  });
+
+  it("keeps a month once saved, when the history files drop it or have only part of it", () => {
+    const saved: [string, number][] = [["2020-12", 11.73], ["2021-01", 13.5], ["2021-02", 14.4]];
+    expect(keepOlder(saved, [["2021-01", 13.6], ["2021-02", 14.5], ["2021-03", 14.6]])).toEqual([["2020-12", 11.73], ["2021-01", 13.5], ["2021-02", 14.5], ["2021-03", 14.6]]);
+    expect(keepOlder(saved, [["2021-02", 14.5]])).toEqual([["2020-12", 11.73], ["2021-01", 13.5], ["2021-02", 14.4]]);
+    expect(keepOlder(undefined, [["2021-02", 14.5]])).toEqual([["2021-02", 14.5]]);
   });
 
   it("rotates the series and does not repeat a stretch for weeks", () => {
